@@ -16,7 +16,9 @@ export default {
       fontFamily: {
         sans: ['Open Sans', 'sans-serif'],
       },
+      boxShadow: { landing: "var(--shadow-landing)" },
       colors: {
+        landing: { red: "hsl(var(--landing-red))", "red-foreground": "hsl(var(--landing-red-foreground))", ink: "hsl(var(--landing-ink))", wa: "hsl(var(--landing-wa))", "tg-bg": "hsl(var(--landing-tg-bg))" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

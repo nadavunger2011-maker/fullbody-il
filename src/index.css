@@ -6,6 +6,12 @@
 
 @layer base {
   :root {
+    --landing-red: 352 85% 42%;
+    --landing-red-foreground: 0 0% 100%;
+    --landing-ink: 0 0% 9%;
+    --landing-wa: 142 70% 35%;
+    --landing-tg-bg: 200 40% 90%;
+    --shadow-landing: 0 12px 30px -10px hsl(352 85% 42% / 0.45);
     --background: 0 0% 98%;
     --foreground: 210 11% 15%;
 

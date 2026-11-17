@@ -10,6 +10,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import CookieNotice from "@/components/CookieNotice";
 import { trackPageView, trackEvent } from "@/lib/analytics";
 import { classifyOutbound } from "@/lib/outboundClicks";
+import { isLandingPath } from "@/lib/landingPages";
 import { hasHerbalifeCta } from "@/lib/herbalifeWhatsApp";
 import { trackPageView as trackFBPageView } from "@/lib/fbPixel";
 
@@ -48,6 +49,8 @@ const ProductStoreRedirect = lazy(() => import("./components/ProductStoreRedirec
 const PlanWizard = lazy(() => import("./pages/PlanWizard"));
 const DailyDashboard = lazy(() => import("./pages/DailyDashboard"));
 const CarouselStudio = lazy(() => import("./pages/CarouselStudio"));
+const DealsLanding = lazy(() => import("./pages/landing/DealsLanding"));
+const HerbalifeLanding = lazy(() => import("./pages/landing/HerbalifeLanding"));
 const FirstVisitModal = lazy(() => import("@/components/FirstVisitModal"));
 
 
@@ -111,6 +114,7 @@ function AppContent() {
   const isProtocol = location.pathname === "/protocol";
   const isChocolateCake = location.pathname === "/blog/chocolate-cake-protocol";
   const isSweets = location.pathname.startsWith("/sweets");
+  const isLanding = isLandingPath(location.pathname);
 
   return (
     <>
@@ -125,6 +129,8 @@ function AppContent() {
           <Route path="/calculator" element={<ProteinCalculator />} />
           <Route path="/protein-calculator" element={<ProteinCalculator />} />
           <Route path="/recipes" element={<Recipes />} />
+          <Route path="/deals" element={<DealsLanding />} />
+          <Route path="/herbalife" element={<HerbalifeLanding />} />
           <Route path="/protocol" element={<ProtocolLanding />} />
           <Route path="/protocol-thank-you" element={<ProtocolThankYou />} />
           <Route path="/blog/chocolate-cake-protocol" element={<ChocolateCakeProtocol />} />
@@ -189,8 +195,8 @@ function AppContent() {
         </Routes>
       </Suspense>
       <Suspense fallback={null}>
-        {!isCalculator && !isRecipes && !isProtocol && !isChocolateCake && !isSweets && !hasHerbalifeCta(location.pathname.replace(/^\/blog\//, '').replace(/\/$/, '')) && <WhatsAppButton />}
-        <LeadMagnetModal />
+        {!isLanding && !isCalculator && !isRecipes && !isProtocol && !isChocolateCake && !isSweets && !hasHerbalifeCta(location.pathname.replace(/^\/blog\//, '').replace(/\/$/, '')) && <WhatsAppButton />}
+        {!isLanding && <LeadMagnetModal />}
         <CookieNotice />
       </Suspense>
     </>
