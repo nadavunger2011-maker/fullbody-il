@@ -12,7 +12,7 @@ const WhatsAppButton = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div className={`fixed ${typeof window !== "undefined" && window.location.pathname.startsWith("/blog/") ? "bottom-20 md:bottom-6" : "bottom-6"} right-6 z-50 flex flex-col items-end gap-3`}>
       {/* Popup Message */}
       {isOpen && (
         <div className="bg-card rounded-2xl shadow-2xl p-4 max-w-[300px] animate-in slide-in-from-bottom-2 fade-in duration-300 border border-border">

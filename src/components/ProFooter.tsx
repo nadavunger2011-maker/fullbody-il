@@ -39,6 +39,7 @@ export default function ProFooter() {
                 <li><Link to="/protein-calculator" className="hover:text-primary-foreground transition">מחשבון חלבון</Link></li>
                 <li><Link to="/about" className="hover:text-primary-foreground transition">אודות ופרטי העסק</Link></li>
                 <li><Link to="/contact" className="hover:text-primary-foreground transition">צור קשר</Link></li>
+                <li><a href="https://t.me/Fullbodeals" target="_blank" rel="noopener" className="hover:text-primary-foreground transition">דילים בטלגרם</a></li>
                 <li><a href="https://shop.fullbody.co.il" className="hover:text-primary-foreground transition">חנות</a></li>
               </ul>
             </div>

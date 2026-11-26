@@ -77,7 +77,7 @@ export async function trackEvent(params: TrackEventParams) {
   try {
     const utm = getStoredUtm();
     const user = getIdentifiedUser();
-    await supabase.from('analytics_events' as any).insert({
+    const { error } = await supabase.from('analytics_events' as any).insert({
       ...params,
       ...user,
       session_id: getSessionId(),
@@ -87,6 +87,7 @@ export async function trackEvent(params: TrackEventParams) {
       is_returning_visitor: isReturningVisitor(),
       ...utm,
     } as any);
+    if (error) console.error('Analytics tracking error:', error.message);
   } catch (e) {
     console.error('Analytics tracking error:', e);
   }

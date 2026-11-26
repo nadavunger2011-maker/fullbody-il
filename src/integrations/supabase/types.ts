@@ -583,6 +583,42 @@ export type Database = {
         }
         Relationships: []
       }
+      site_promo: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          detail: string | null
+          expires_at: string
+          headline: string
+          id: string
+          sub_id: string
+          target_url: string
+        }
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          detail?: string | null
+          expires_at: string
+          headline: string
+          id?: string
+          sub_id?: string
+          target_url: string
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          detail?: string | null
+          expires_at?: string
+          headline?: string
+          id?: string
+          sub_id?: string
+          target_url?: string
+        }
+        Relationships: []
+      }
       social_posts: {
         Row: {
           caption: string

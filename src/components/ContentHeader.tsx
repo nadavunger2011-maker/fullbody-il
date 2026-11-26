@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { TELEGRAM_CHANNEL_URL, TELEGRAM_NAV_LABEL } from '@/lib/telegramChannel';
 import greenLogo from '@/assets/logo-green.webp';
 import { Button } from '@/components/ui/button';
 
@@ -40,6 +41,7 @@ export default function ContentHeader() {
           </Link>
           <nav className="hidden items-center gap-7 text-sm font-bold text-muted-foreground lg:flex" aria-label="ניווט ראשי">
             {links.map(link => <Link key={link.to} to={link.to} className="transition-colors hover:text-accent">{link.label}</Link>)}
+            <a href={TELEGRAM_CHANNEL_URL} target="_blank" rel="noopener" className="transition-colors hover:text-accent">{TELEGRAM_NAV_LABEL}</a>
             <a href="https://shop.fullbody.co.il" className="border-r border-border pr-7 font-medium transition-colors hover:text-accent">חנות</a>
           </nav>
           <Button type="button" variant="ghost" size="icon" onClick={() => setOpen(true)} className="lg:hidden" aria-label="פתיחת תפריט" aria-expanded={open} aria-controls="mobile-content-menu">
@@ -56,6 +58,7 @@ export default function ContentHeader() {
               <X className="h-6 w-6" />
             </Button>
             {links.map(link => <Link key={link.to} to={link.to} onClick={() => setOpen(false)} className="border-b border-border py-4 text-lg font-bold text-foreground">{link.label}</Link>)}
+            <a href={TELEGRAM_CHANNEL_URL} target="_blank" rel="noopener" onClick={() => setOpen(false)} className="border-b border-border py-4 text-lg font-bold text-foreground">{TELEGRAM_NAV_LABEL}</a>
             <a href="https://shop.fullbody.co.il" className="py-4 text-lg text-muted-foreground">חנות</a>
           </nav>
         </div>
