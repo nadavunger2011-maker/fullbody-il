@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS "Authenticated users can read plans" ON public.plans;
+CREATE POLICY "Admins read plans" ON public.plans FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));

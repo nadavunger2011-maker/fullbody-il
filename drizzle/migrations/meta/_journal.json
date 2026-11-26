@@ -64,6 +64,13 @@
       "when": 1795700606721,
       "tag": "0008_create_site_promo",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795713925316,
+      "tag": "0009_restrict_plans_select_to_admins",
+      "breakpoints": true
     }
   ]
 }
