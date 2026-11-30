@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { MouseEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { TELEGRAM_CHANNEL_URL } from '@/lib/telegramChannel';
+import { COUPON_PATH, COUPON_ALL_CODES_LABEL, withCouponSubId } from '@/lib/iherbCoupon';
 
 interface Promo { code: string; headline: string; detail: string | null; target_url: string; sub_id: string }
 
@@ -21,15 +23,16 @@ export function useActivePromo() {
   });
 }
 
-/** Current iHerb deal. Links are real anchors so the global outbound tracker records affiliate_click (subId1 in the URL). */
-export default function IherbDealBox({ className = '' }: { className?: string }) {
+/** Current iHerb deal: only an active, unexpired code (filtered in the query). `subId` re-attributes the link to the page showing it.
+ *  Links are real anchors so the global outbound tracker records affiliate_click (subId1 in the URL). */
+export default function IherbDealBox({ className = '', subId, hideAllCodesLink = false }: { className?: string; subId?: string; hideAllCodesLink?: boolean }) {
   const { data: promo } = useActivePromo();
   if (!promo) return null;
   const onClick = (_e: MouseEvent) => {
     navigator.clipboard?.writeText(promo.code).catch(() => undefined);
     toast.success('הקוד הועתק – הדביקו אותו בעגלה');
   };
-  const link = { href: promo.target_url, target: '_blank', rel: 'sponsored noopener', onClick, 'data-sub-id': promo.sub_id };
+  const link = { href: subId ? withCouponSubId(promo.target_url, subId) : promo.target_url, target: '_blank', rel: 'sponsored noopener', onClick, 'data-sub-id': subId ?? promo.sub_id };
   return (
     <aside data-iherb-dealbox dir="rtl" className={`not-prose my-8 rounded-xl border-2 border-primary/30 border-r-8 border-r-primary bg-card p-5 shadow-card sm:p-6 ${className}`}>
       <p className="text-lg font-black text-foreground sm:text-xl">{promo.headline}</p>
@@ -38,6 +41,7 @@ export default function IherbDealBox({ className = '' }: { className?: string })
       <a {...link} className="mt-4 flex w-full items-center justify-center rounded-md bg-primary px-5 py-3 text-base font-bold !text-primary-foreground !no-underline hover:opacity-90 sm:w-auto sm:inline-flex">העתיקו את הקוד ועברו לאייהרב</a>
       <p className="mt-3 text-xs text-muted-foreground">קישור שותף: ייתכן שנקבל עמלה, בלי עלות נוספת עבורכם.</p>
       <a href={TELEGRAM_CHANNEL_URL} target="_blank" rel="noopener" className="mt-1 inline-block text-sm font-bold text-primary underline">עוד דילים בטלגרם</a>
+      {!hideAllCodesLink && <Link to={COUPON_PATH} className="ms-4 mt-1 inline-block text-sm font-bold text-primary underline">{COUPON_ALL_CODES_LABEL}</Link>}
     </aside>
   );
 }

@@ -17,6 +17,8 @@ import { HOME_STRENGTH_SLUG, HOME_STRENGTH_SEO_TITLE, HOME_STRENGTH_IMAGE_ALT } 
 import TelegramChannelCta from '@/components/TelegramChannelCta';
 import TelegramStickyBar from '@/components/TelegramStickyBar';
 import IherbDealBox from '@/components/IherbDealBox';
+import CouponPageLink from '@/components/CouponPageLink';
+import { COUPON_LINK_GUIDES } from '@/lib/iherbCoupon';
 import HerbalifeWhatsAppCta, { HerbalifeFloatingWhatsApp } from '@/components/HerbalifeWhatsAppCta';
 import { hasHerbalifeCta, HERBALIFE_DOUBLE_CTA_SLUGS, splitHerbalifeFirstSection } from '@/lib/herbalifeWhatsApp';
 import SupplementGuideLinks from '@/components/SupplementGuideLinks';
@@ -190,6 +192,7 @@ function ProBlogPostInner() {
               {dealBoxGuide ? <>
                 <div dangerouslySetInnerHTML={{ __html: firstSection }} />
                 <IherbDealBox />
+                {COUPON_LINK_GUIDES.includes(post.slug) && <CouponPageLink />}
                 <div dangerouslySetInnerHTML={{ __html: remainingSections }} />
               </> : doubleContact ? <>
                 <div dangerouslySetInnerHTML={{ __html: firstSection }} />

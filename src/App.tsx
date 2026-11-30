@@ -49,6 +49,7 @@ const ProductStoreRedirect = lazy(() => import("./components/ProductStoreRedirec
 const PlanWizard = lazy(() => import("./pages/PlanWizard"));
 const DailyDashboard = lazy(() => import("./pages/DailyDashboard"));
 const CarouselStudio = lazy(() => import("./pages/CarouselStudio"));
+const IherbCoupon = lazy(() => import("./pages/IherbCoupon"));
 const DealsLanding = lazy(() => import("./pages/landing/DealsLanding"));
 const HerbalifeLanding = lazy(() => import("./pages/landing/HerbalifeLanding"));
 const FirstVisitModal = lazy(() => import("@/components/FirstVisitModal"));
@@ -129,6 +130,7 @@ function AppContent() {
           <Route path="/calculator" element={<ProteinCalculator />} />
           <Route path="/protein-calculator" element={<ProteinCalculator />} />
           <Route path="/recipes" element={<Recipes />} />
+          <Route path="/iherb-coupon" element={<IherbCoupon />} />
           <Route path="/deals" element={<DealsLanding />} />
           <Route path="/herbalife" element={<HerbalifeLanding />} />
           <Route path="/protocol" element={<ProtocolLanding />} />

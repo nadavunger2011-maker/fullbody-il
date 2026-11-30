@@ -10,6 +10,7 @@ const links = [
   { to: '/blog', label: 'מדריכים' },
   { to: '/recipes', label: 'מתכונים' },
   { to: '/protein-calculator', label: 'מחשבון חלבון' },
+  { to: '/iherb-coupon', label: 'קוד קופון אייהרב' },
   { to: '/about', label: 'אודות' },
 ];
 

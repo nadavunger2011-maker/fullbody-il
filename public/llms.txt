@@ -39,3 +39,4 @@ FullBody publishes independent Hebrew nutrition and fitness guides for readers i
 ## כלים
 
 - [מחשבון חלבון יומי](https://fullbody.co.il/protein-calculator): הערכה כללית לצריכת חלבון לפי משקל, פעילות ומטרה.
+- [קוד קופון אייהרב](https://fullbody.co.il/iherb-coupon): קודי קופון לאייהרב שנבדקו בעגלה במשלוח לישראל, הסבר שימוש וקודים קודמים.

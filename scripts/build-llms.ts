@@ -40,7 +40,8 @@ export function buildLlms() {
     'FullBody publishes independent Hebrew nutrition and fitness guides for readers in Israel.', '',
     'האתר מציע מדריכים מעשיים על חלבון, קריאטין, מגנזיום ותוספי תזונה, לצד מחשבון חלבון. המידע כללי ואינו ייעוץ רפואי.', '',
     TRANSPARENCY_DISCLOSURE, '', '## מדריכים', '', ...links, '', '## כלים', '',
-    '- [מחשבון חלבון יומי](https://fullbody.co.il/protein-calculator): הערכה כללית לצריכת חלבון לפי משקל, פעילות ומטרה.', ''].join('\n');
+    '- [מחשבון חלבון יומי](https://fullbody.co.il/protein-calculator): הערכה כללית לצריכת חלבון לפי משקל, פעילות ומטרה.',
+    '- [קוד קופון אייהרב](https://fullbody.co.il/iherb-coupon): קודי קופון לאייהרב שנבדקו בעגלה במשלוח לישראל, הסבר שימוש וקודים קודמים.', ''].join('\n');
 }
 
 if (process.argv[1]?.endsWith('build-llms.ts')) writeFileSync('public/llms.txt', buildLlms());

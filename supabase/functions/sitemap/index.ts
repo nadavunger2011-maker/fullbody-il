@@ -5,7 +5,7 @@ import policy from "../_shared/blog-index.json" with { type: "json" };
 // Only allowlisted articles (blog-index.json) are listed; everything else is noindex.
 const STATIC_PAGES = [
   ["/", "daily", "1.0"], ["/blog", "daily", "0.9"], ["/recipes", "weekly", "0.7"],
-  ["/protein-calculator", "monthly", "0.6"], ["/about", "monthly", "0.7"], ["/contact", "monthly", "0.6"],
+  ["/protein-calculator", "monthly", "0.6"], ["/iherb-coupon", "daily", "0.8"], ["/about", "monthly", "0.7"], ["/contact", "monthly", "0.6"],
   ["/faq", "monthly", "0.5"], ["/shipping-policy", "yearly", "0.4"], ["/return-policy", "yearly", "0.4"],
   ["/refund-policy", "yearly", "0.4"], ["/terms-of-use", "yearly", "0.3"], ["/privacy-policy", "yearly", "0.3"],
   ["/accessibility", "yearly", "0.3"],

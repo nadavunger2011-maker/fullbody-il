@@ -10,6 +10,7 @@ import SupplementGuideLinks from '@/components/SupplementGuideLinks';
 import TelegramChannelCta from '@/components/TelegramChannelCta';
 import IherbDealBox from '@/components/IherbDealBox';
 import { HOME_SUPPLEMENT_GUIDES } from '@/lib/supplementGuideLinks';
+import CouponPageLink from '@/components/CouponPageLink';
 
 const TITLE = 'FullBody – מדריכי תזונה, חלבון וכושר בגובה העיניים';
 const DESCRIPTION = 'טיפים כנים לתזונה מאוזנת, חלבון ואימונים: מדריכים, מתכונים ומחשבון חלבון יומי. בלי הבטחות ובלי דיאטות קיצוניות.';
@@ -42,7 +43,7 @@ export default function ProBody() {
         </section>
 
         <div className="container mx-auto max-w-4xl px-4"><IherbDealBox /></div>
-        <SupplementGuideLinks title="מדריכי תוספים למתאמנים" slugs={HOME_SUPPLEMENT_GUIDES} footer={<TelegramChannelCta inline />} />
+        <SupplementGuideLinks title="מדריכי תוספים למתאמנים" slugs={HOME_SUPPLEMENT_GUIDES} footer={<><CouponPageLink className="mt-4" /><TelegramChannelCta inline /></>} />
 
         <section className="py-16" aria-labelledby="popular-heading">
           <div className="container mx-auto px-4">

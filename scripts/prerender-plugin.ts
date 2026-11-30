@@ -15,6 +15,7 @@ import { HOME_FEATURED_SLUGS, CALCULATOR_RELATED_SLUGS } from "../src/lib/blogIn
 import { LEGACY_PRODUCT_HANDLES, legacyProductTarget } from "../src/lib/legacyProductRedirects";
 import { HOME_SUPPLEMENT_GUIDES, BLOG_SUPPLEMENT_GUIDES, relatedSupplementSlugs, relatedHerbalifeSlugs, HERBALIFE_GUIDES_TITLE, supplementGuideBlockHtml } from "../src/lib/supplementGuideLinks";
 import { telegramCtaHtml } from "../src/lib/telegramChannel";
+import { type PromoRow, COUPON_PATH, COUPON_TITLE, COUPON_DESCRIPTION, COUPON_H1, COUPON_SELECT, COUPON_LINK_GUIDES, couponPageHtml, couponLinkHtml, couponFaq, couponFaqSchema, pickActivePromo } from "../src/lib/iherbCoupon";
 import { hasHerbalifeCta, herbalifeArticleHtml, herbalifeWhatsAppCtaHtml } from "../src/lib/herbalifeWhatsApp";
 
 const BASE = "https://fullbody.co.il";
@@ -86,6 +87,13 @@ async function fetchDbPosts(): Promise<Post[]> {
     all.push(...rows);
     if (rows.length < 200) return all;
   }
+}
+
+async function fetchPromos(): Promise<PromoRow[]> {
+  if (!SUPABASE_URL || !ANON) throw new Error("promo build credentials unavailable");
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/site_promo?select=${COUPON_SELECT}`, { headers: { apikey: ANON, Authorization: `Bearer ${ANON}` } });
+  if (!res.ok) throw new Error(`promo fetch ${res.status}`);
+  return (await res.json()) as PromoRow[];
 }
 
 function renderHtml(template: string, page: Page): string {
@@ -174,7 +182,7 @@ function articlePage(p: Post, indexed: boolean, related: Post[]): Page {
     path: `/blog/${p.slug}`, title: `${p.slug === HOME_STRENGTH_SLUG ? HOME_STRENGTH_SEO_TITLE : (p.seo_title || p.title)} | FullBody`, description, h1: p.title, image,
     noindex: !indexed, ogType: "article", jsonLd,
     body: `<nav aria-label="breadcrumb"><a href="/">בית</a> › <a href="/blog">בלוג</a> › ${esc(p.title)}</nav>`
-      + `<article>${herbalifeArticleHtml(cleanContent(p.content || ""), p.slug, p.title)}</article>${hasHerbalifeCta(p.slug) ? '' : telegramCtaHtml()}${herbalifeWhatsAppCtaHtml(p.slug, p.title)}${faqHtml}`
+      + `<article>${herbalifeArticleHtml(cleanContent(p.content || ""), p.slug, p.title)}</article>${COUPON_LINK_GUIDES.includes(p.slug) ? couponLinkHtml() : ""}${hasHerbalifeCta(p.slug) ? '' : telegramCtaHtml()}${herbalifeWhatsAppCtaHtml(p.slug, p.title)}${faqHtml}`
       + `<aside><strong>על הכותב:</strong> ${AUTHOR}, מפיץ עצמאי מורשה של Herbalife. <a href="/about">עוד עליי</a><p>${esc(TRANSPARENCY_DISCLOSURE)}</p></aside>`
       + (p.slug === HOME_STRENGTH_SLUG || p.slug.startsWith('magnesium-') || p.slug === 'best-magnesium-iherb' || ['protein-bars-guide', 'pre-workout-guide', 'multivitamin-for-athletes', 'bcaa-guide', 'fat-burner-guide', 'omega-3-for-athletes'].includes(p.slug) ? '' : `<aside><a href="https://shop.fullbody.co.il/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=${encodeURIComponent(p.slug)}">ספר קינוחי חלבון במתנה</a></aside>`)
       + `<p><strong>המידע אינו מהווה ייעוץ רפואי. בהריון, הנקה, מצב רפואי או נטילת תרופות – יש להתייעץ עם רופא.</strong></p>`
@@ -230,10 +238,17 @@ export function prerenderPlugin(): Plugin {
         write(outDir, path, html);
         count++;
       }
-      for (const page of [...STATIC_PAGES, blogPage]) {
+      // Coupon page: built from the codes in the database at build time; if they cannot be read, the static sections still ship.
+      let promos: PromoRow[] = [];
+      try { promos = await fetchPromos(); } catch (e) { console.warn("[prerender] promo fetch failed:", e); }
+      const couponPage: Page = {
+        path: COUPON_PATH, title: COUPON_TITLE, description: COUPON_DESCRIPTION, h1: COUPON_H1,
+        body: couponPageHtml(promos), jsonLd: [couponFaqSchema(couponFaq(pickActivePromo(promos)))],
+      };
+      for (const page of [...STATIC_PAGES, couponPage, blogPage]) {
         const renderedPage = page.path === '/' ? {
           ...page,
-          body: page.body.replace('<section><h2>המדריכים הפופולריים', `${supplementGuideBlockHtml('מדריכי תוספים למתאמנים', HOME_SUPPLEMENT_GUIDES, telegramCtaHtml())}<section><h2>המדריכים הפופולריים`),
+          body: page.body.replace('<section><h2>המדריכים הפופולריים', `${supplementGuideBlockHtml('מדריכי תוספים למתאמנים', HOME_SUPPLEMENT_GUIDES, couponLinkHtml() + telegramCtaHtml())}<section><h2>המדריכים הפופולריים`),
         } : page;
         write(outDir, page.path, renderHtml(template, renderedPage)); count++;
       }

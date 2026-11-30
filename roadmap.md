@@ -47,3 +47,5 @@
 - [x] Blog SEO stage 2: content-first homepage, disclosures, selective products, three rewrites, protein calculator guide, private comparison draft, and Instagram queue audit
 
 - [x] IndexNow: submit 4 protein guides + protein-powder-types-guide after user publishes
+
+- [x] Add indexable /iherb-coupon page from site_promo (history rows, status note, prerender, sitemap, llms.txt, nav/footer/deal-box/guide links, tests) and publish.

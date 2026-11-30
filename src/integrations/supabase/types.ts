@@ -592,6 +592,7 @@ export type Database = {
           expires_at: string
           headline: string
           id: string
+          status_note: string | null
           sub_id: string
           target_url: string
         }
@@ -603,6 +604,7 @@ export type Database = {
           expires_at: string
           headline: string
           id?: string
+          status_note?: string | null
           sub_id?: string
           target_url: string
         }
@@ -614,6 +616,7 @@ export type Database = {
           expires_at?: string
           headline?: string
           id?: string
+          status_note?: string | null
           sub_id?: string
           target_url?: string
         }

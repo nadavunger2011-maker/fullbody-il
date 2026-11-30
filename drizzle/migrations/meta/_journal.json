@@ -71,6 +71,13 @@
       "when": 1795713925316,
       "tag": "0009_restrict_plans_select_to_admins",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796078278090,
+      "tag": "0010_site_promo_public_history",
+      "breakpoints": true
     }
   ]
 }
