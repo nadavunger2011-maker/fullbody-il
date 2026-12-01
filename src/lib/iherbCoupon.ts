@@ -109,6 +109,24 @@ export function couponFaq(active: Pick<PromoRow, 'code' | 'headline' | 'expires_
   ];
 }
 
+/**
+ * Codes for the build-time snapshot: live rows when the read works, otherwise the committed snapshot
+ * with a loud error. An empty read counts as a failure so the static page never ships "no code" by accident.
+ */
+export async function loadCouponRows(fetchRows: () => Promise<PromoRow[]>, snapshot: PromoRow[], logError: (msg: string) => void): Promise<PromoRow[]> {
+  let reason: string;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const rows = await fetchRows();
+      if (Array.isArray(rows) && rows.length) return rows;
+      reason = 'site_promo returned no rows';
+    } catch (e) { reason = e instanceof Error ? e.message : String(e); }
+    if (attempt >= 2) break;
+  }
+  logError(`[prerender] ERROR: COUPON CODES NOT READ FROM DATABASE (${reason}) - /iherb-coupon uses src/data/iherbCouponsSnapshot.json (${snapshot.length} codes). Refresh it with: bun scripts/snapshot-coupons.ts`);
+  return snapshot;
+}
+
 export const couponFaqSchema = (faq: [string, string][]) => ({
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),

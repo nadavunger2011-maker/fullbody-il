@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { pickActivePromo, sortPromos, promoStatus, formatCouponDate, couponLastUpdated, couponFaq, couponPageHtml, withCouponSubId, COUPON_NO_ACTIVE, type PromoRow } from '@/lib/iherbCoupon';
+import { pickActivePromo, sortPromos, promoStatus, formatCouponDate, couponLastUpdated, couponFaq, couponPageHtml, withCouponSubId, loadCouponRows, COUPON_NO_ACTIVE, type PromoRow } from '@/lib/iherbCoupon';
 import { classifyOutbound } from '@/lib/outboundClicks';
 
 const url = 'https://iherb.pxf.io/c/3215306/1665867/19332?subId1=site-dealbox&u=https%3A%2F%2Fwww.iherb.com%2Fspecials';
@@ -62,5 +62,25 @@ describe('iHerb coupon page rules', () => {
   it('is in the sitemap and llms.txt', () => {
     expect(readFileSync('public/sitemap.xml', 'utf8')).toContain('<loc>https://fullbody.co.il/iherb-coupon</loc>');
     expect(readFileSync('public/llms.txt', 'utf8')).toContain('https://fullbody.co.il/iherb-coupon');
+  });
+  it('build falls back to the committed snapshot, loudly, when codes cannot be read', async () => {
+    const snapshot = JSON.parse(readFileSync('src/data/iherbCouponsSnapshot.json', 'utf8')) as PromoRow[];
+    expect(snapshot.map(r => r.code).sort()).toEqual(['BFCMSALE30', 'NOV26HB', 'NOVDEAL26']);
+    const errors: string[] = [];
+    const failed = await loadCouponRows(() => Promise.reject(new Error('timeout')), snapshot, m => errors.push(m));
+    expect(failed).toBe(snapshot);
+    expect(errors).toHaveLength(1);
+    expect(await loadCouponRows(() => Promise.resolve([]), snapshot, m => errors.push(m))).toBe(snapshot);
+    expect(errors).toHaveLength(2);
+    expect(await loadCouponRows(() => Promise.resolve(rows), snapshot, m => errors.push(m))).toBe(rows);
+    expect(errors).toHaveLength(2);
+    const html = couponPageHtml(snapshot, during);
+    expect(html).toContain('BFCMSALE30');
+    expect(html).toContain('subId1=site-coupon-page');
+    expect(html).not.toContain(COUPON_NO_ACTIVE);
+    const expired = couponPageHtml(snapshot, after);
+    expect(expired).toContain(COUPON_NO_ACTIVE);
+    expect(expired).toContain('<td dir="ltr">BFCMSALE30</td>');
+    expect(expired).not.toContain('iherb.pxf.io');
   });
 });

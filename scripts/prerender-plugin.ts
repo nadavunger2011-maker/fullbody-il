@@ -15,7 +15,8 @@ import { HOME_FEATURED_SLUGS, CALCULATOR_RELATED_SLUGS } from "../src/lib/blogIn
 import { LEGACY_PRODUCT_HANDLES, legacyProductTarget } from "../src/lib/legacyProductRedirects";
 import { HOME_SUPPLEMENT_GUIDES, BLOG_SUPPLEMENT_GUIDES, relatedSupplementSlugs, relatedHerbalifeSlugs, HERBALIFE_GUIDES_TITLE, supplementGuideBlockHtml } from "../src/lib/supplementGuideLinks";
 import { telegramCtaHtml } from "../src/lib/telegramChannel";
-import { type PromoRow, COUPON_PATH, COUPON_TITLE, COUPON_DESCRIPTION, COUPON_H1, COUPON_SELECT, COUPON_LINK_GUIDES, couponPageHtml, couponLinkHtml, couponFaq, couponFaqSchema, pickActivePromo } from "../src/lib/iherbCoupon";
+import { type PromoRow, COUPON_PATH, COUPON_TITLE, COUPON_DESCRIPTION, COUPON_H1, COUPON_SELECT, COUPON_LINK_GUIDES, couponPageHtml, couponLinkHtml, couponFaq, couponFaqSchema, pickActivePromo, loadCouponRows } from "../src/lib/iherbCoupon";
+import couponSnapshot from "../src/data/iherbCouponsSnapshot.json";
 import { hasHerbalifeCta, herbalifeArticleHtml, herbalifeWhatsAppCtaHtml } from "../src/lib/herbalifeWhatsApp";
 
 const BASE = "https://fullbody.co.il";
@@ -89,9 +90,15 @@ async function fetchDbPosts(): Promise<Post[]> {
   }
 }
 
+// Public project URL and publishable key: the fallback keeps the build able to read public rows when the builder has no env.
+const PUBLIC_SUPABASE_URL = "https://jfogxnstkykpsyeegmnm.supabase.co";
+const PUBLIC_ANON = "sb_publishable_DHeJCSNaEDhIm0dDZx5N_g_vzZ7t2W6";
+const buildEnv: Record<string, string | undefined> = {};
+
 async function fetchPromos(): Promise<PromoRow[]> {
-  if (!SUPABASE_URL || !ANON) throw new Error("promo build credentials unavailable");
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/site_promo?select=${COUPON_SELECT}`, { headers: { apikey: ANON, Authorization: `Bearer ${ANON}` } });
+  const url = buildEnv.VITE_SUPABASE_URL || SUPABASE_URL || PUBLIC_SUPABASE_URL;
+  const key = buildEnv.VITE_SUPABASE_PUBLISHABLE_KEY || ANON || PUBLIC_ANON;
+  const res = await fetch(`${url}/rest/v1/site_promo?select=${COUPON_SELECT}`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(10_000) });
   if (!res.ok) throw new Error(`promo fetch ${res.status}`);
   return (await res.json()) as PromoRow[];
 }
@@ -197,7 +204,7 @@ export function prerenderPlugin(): Plugin {
   return {
     name: "fullbody-prerender",
     apply: "build",
-    configResolved(c) { outDir = c.build.outDir; },
+    configResolved(c) { outDir = c.build.outDir; Object.assign(buildEnv, c.env); },
     async closeBundle() {
       const template = readFileSync(join(outDir, "index.html"), "utf8");
       let dbPosts: Post[] = [];
@@ -238,9 +245,8 @@ export function prerenderPlugin(): Plugin {
         write(outDir, path, html);
         count++;
       }
-      // Coupon page: built from the codes in the database at build time; if they cannot be read, the static sections still ship.
-      let promos: PromoRow[] = [];
-      try { promos = await fetchPromos(); } catch (e) { console.warn("[prerender] promo fetch failed:", e); }
+      // Coupon page: live codes at build time; a failed or empty read falls back to the committed snapshot, never to "no code".
+      const promos = await loadCouponRows(fetchPromos, couponSnapshot as PromoRow[], (m) => console.error(`\n\x1b[41m\x1b[37m ${m} \x1b[0m\n`));
       const couponPage: Page = {
         path: COUPON_PATH, title: COUPON_TITLE, description: COUPON_DESCRIPTION, h1: COUPON_H1,
         body: couponPageHtml(promos), jsonLd: [couponFaqSchema(couponFaq(pickActivePromo(promos)))],
