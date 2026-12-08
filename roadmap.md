@@ -49,3 +49,6 @@
 - [x] IndexNow: submit 4 protein guides + protein-powder-types-guide after user publishes
 
 - [x] Add indexable /iherb-coupon page from site_promo (history rows, status note, prerender, sitemap, llms.txt, nav/footer/deal-box/guide links, tests) and publish.
+
+- [x] Replace the lead popup with a non-blocking Telegram coupon card; 175 tests pass, mobile/desktop and frequency/exclusions verified, outbound popup attribution saved; admin exact 7/30-day counts added.
+- [ ] Publish the Telegram coupon popup and verify the live content site.

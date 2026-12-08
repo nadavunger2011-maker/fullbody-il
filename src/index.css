@@ -453,6 +453,16 @@
 }
 
 /* Author Credit */
+body[data-telegram-popup-visible="true"] [data-floating-whatsapp],
+body[data-telegram-popup-visible="true"] [data-herbalife-floating] {
+  display: none !important;
+}
+@media (max-width: 767px) {
+  body[data-telegram-popup-visible="true"] [data-telegram-bar] {
+    display: none !important;
+  }
+}
+
 .blog-content .author-credit {
   margin-top: 2rem;
   padding: 1rem 1.25rem;

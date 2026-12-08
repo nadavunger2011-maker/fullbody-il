@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import AdminDashboard from '../pages/AdminDashboard';
 
 const requests = vi.hoisted(() => ({ pending: [] as Array<(value: { data: [] }) => void> }));
@@ -14,6 +15,7 @@ vi.mock('@/integrations/supabase/client', () => ({
         select: () => query,
         order: () => query,
         gte: () => query,
+        eq: () => query,
         limit: () => query,
         then: (resolve: (value: { data: [] }) => void) => requests.pending.push(resolve),
       };
@@ -34,7 +36,7 @@ async function resolveFetch() {
 
 it('keeps hook order stable when loading completes and when the date range reloads', async () => {
   root = createRoot(container);
-  await act(async () => { root?.render(<MemoryRouter><HelmetProvider><AdminDashboard /></HelmetProvider></MemoryRouter>); });
+  await act(async () => { root?.render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><HelmetProvider><AdminDashboard /></HelmetProvider></MemoryRouter></QueryClientProvider>); });
   expect(container.querySelector('header')).toBeNull();
   await resolveFetch();
   expect(container.querySelector('header')).not.toBeNull();

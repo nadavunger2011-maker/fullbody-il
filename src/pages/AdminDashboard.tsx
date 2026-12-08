@@ -22,6 +22,7 @@ import AdminBlogAffiliate from '@/components/admin/AdminBlogAffiliate';
 import { summarizeBlog } from '@/lib/outboundClicks';
 import { BookOpen, Webhook, ClipboardList, Send } from 'lucide-react';
 import AdminTelegramQueue from '@/components/admin/AdminTelegramQueue';
+import AdminTelegramPopup from '@/components/admin/AdminTelegramPopup';
 
 type DateRange = '7d' | '30d' | '90d' | 'all';
 
@@ -473,6 +474,7 @@ export default function AdminDashboard() {
           {/* Overview Tab */}
           {activeTab === 'overview' && (
             <div className="space-y-6">
+              <AdminTelegramPopup />
               {dailyData.length > 0 && (
                 <div className="bg-white/[0.03] border border-white/5 rounded-xl p-5">
                   <h3 className="text-sm font-semibold mb-4">מגמות יומיות</h3>

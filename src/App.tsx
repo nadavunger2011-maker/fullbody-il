@@ -24,7 +24,7 @@ const ThankYou = lazy(() => import("./pages/ThankYou"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const SleepGuide = lazy(() => import("./pages/SleepGuide"));
 const WhatsAppButton = lazy(() => import("./components/WhatsAppButton"));
-const LeadMagnetModal = lazy(() => import("./components/LeadMagnetModal"));
+const TelegramCouponPopup = lazy(() => import("./components/TelegramCouponPopup"));
 const LegacyProductRedirect = lazy(() => import("./components/LegacyProductRedirect").then(m => ({ default: m.LegacyProductRedirect })));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
@@ -84,6 +84,9 @@ function AnalyticsListener() {
         exit_destination: a.href.slice(0, 500),
         product_title: (a.textContent || '').trim().slice(0, 120) || undefined,
       });
+      if (kind === 'telegram_click' && a.hasAttribute('data-telegram-popup-join')) {
+        trackEvent({ event_type: 'telegram_popup_click', page_path: window.location.pathname, exit_destination: a.href });
+      }
     };
     document.addEventListener('click', onClick, true);
     document.addEventListener('auxclick', onClick, true);
@@ -198,7 +201,7 @@ function AppContent() {
       </Suspense>
       <Suspense fallback={null}>
         {!isLanding && !isCalculator && !isRecipes && !isProtocol && !isChocolateCake && !isSweets && !hasHerbalifeCta(location.pathname.replace(/^\/blog\//, '').replace(/\/$/, '')) && <WhatsAppButton />}
-        {!isLanding && <LeadMagnetModal />}
+        {!isLanding && <TelegramCouponPopup />}
         <CookieNotice />
       </Suspense>
     </>
