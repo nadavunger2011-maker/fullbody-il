@@ -65,7 +65,7 @@ describe('iHerb coupon page rules', () => {
   });
   it('build falls back to the committed snapshot, loudly, when codes cannot be read', async () => {
     const snapshot = JSON.parse(readFileSync('src/data/iherbCouponsSnapshot.json', 'utf8')) as PromoRow[];
-    expect(snapshot.map(r => r.code).sort()).toEqual(['BFCMSALE30', 'NOV26HB', 'NOVDEAL26']);
+    expect(snapshot.map(r => r.code)).toEqual(expect.arrayContaining(['BFCMSALE30', 'NOV26HB', 'NOVDEAL26']));
     const errors: string[] = [];
     const failed = await loadCouponRows(() => Promise.reject(new Error('timeout')), snapshot, m => errors.push(m));
     expect(failed).toBe(snapshot);
@@ -74,13 +74,23 @@ describe('iHerb coupon page rules', () => {
     expect(errors).toHaveLength(2);
     expect(await loadCouponRows(() => Promise.resolve(rows), snapshot, m => errors.push(m))).toBe(rows);
     expect(errors).toHaveLength(2);
-    const html = couponPageHtml(snapshot, during);
+    // Historical active/expired behavior uses fixed fixtures, not the changing live snapshot.
+    const html = couponPageHtml(rows, during);
     expect(html).toContain('BFCMSALE30');
     expect(html).toContain('subId1=site-coupon-page');
     expect(html).not.toContain(COUPON_NO_ACTIVE);
-    const expired = couponPageHtml(snapshot, after);
+    const expired = couponPageHtml(rows, after);
     expect(expired).toContain(COUPON_NO_ACTIVE);
     expect(expired).toContain('<td dir="ltr">BFCMSALE30</td>');
     expect(expired).not.toContain('iherb.pxf.io');
+  });
+  it('keeps the disabled BFCMSALE30 snapshot row expired after December 2', () => {
+    const snapshot = JSON.parse(readFileSync('src/data/iherbCouponsSnapshot.json', 'utf8')) as PromoRow[];
+    const promo = snapshot.find(r => r.code === 'BFCMSALE30');
+    expect(promo).toBeDefined();
+    if (!promo) throw new Error('Missing BFCMSALE30 history');
+    expect(promo.active).toBe(false);
+    expect(promoStatus(promo, Date.UTC(2026, 11, 8))).toBe('פג');
+    expect(pickActivePromo([promo], Date.UTC(2026, 11, 8))).toBeNull();
   });
 });
