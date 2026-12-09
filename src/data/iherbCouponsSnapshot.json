@@ -39,7 +39,7 @@
     "expires_at": "2026-12-09T13:00:00+00:00",
     "target_url": "https://iherb.pxf.io/c/3215306/1665867/19332?subId1=site-dealbox&u=https%3A%2F%2Fwww.iherb.com%2Fspecials",
     "sub_id": "site-dealbox",
-    "active": true,
+    "active": false,
     "created_at": "2026-12-08T09:54:30.170483+00:00",
     "status_note": "לפי המייל הרשמי של אייהרב: תקף להזמנות לישראל"
   }
