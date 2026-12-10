@@ -26,3 +26,5 @@ New Instagram batches keep their slide specifications and captions together in r
 - The `/iherb-coupon` prerender reads `site_promo` with built-in public credentials and a timeout; a failed or empty read logs a loud error and uses `src/data/iherbCouponsSnapshot.json` (refresh with `bun scripts/snapshot-coupons.ts` whenever codes change), so the static page never ships "no code" by accident.
 - TelegramCouponPopup owns the non-blocking invitation lifecycle and body visibility marker; reuse the active-promo query and timed dismissal, keep outbound popup attribution in the global listener and admin counts independent of other dashboard date filters so totals remain exact.
 - Render the Telegram coupon ad reproducibly with scripts/ads/render_tg_coupons.py and embedded local Heebo fonts; the /deals badge reuses useActivePromo so expired codes never drive its message.
+
+- /deals keeps its Telegram CTA and scroll-triggered mobile bar local to DealsLanding; all CTA instances call the shared trackLead helper, and responsive WebP pointers keep image payload small without changing other landings.
