@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Render and inspect the specified 1080×1350 Telegram coupon ad, update the /deals promo badge, test, publish and verify the live PNG.
+- [x] Render and inspect the specified 1080×1350 Telegram coupon ad with verified Heebo fonts; update and test both /deals badge states, publish and confirm live PNG returns 200 image/png.
 
 - [x] Add crawlable personal WhatsApp cards at the requested positions and a dismissible floating button on six Herbalife posts; preserve article sources and shop links; verify all 134 tests, six prerendered pages, desktop/mobile, click page attribution and the authenticated admin WhatsApp counter. Not published.
 
