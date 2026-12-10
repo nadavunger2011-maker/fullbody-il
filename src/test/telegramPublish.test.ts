@@ -39,10 +39,16 @@ describe('Telegram claim-one and 3h gap', () => {
 });
 
 describe('Telegram disclosure and caption limit', () => {
-  it('appends the disclosure exactly once', () => {
+  it('appends the short disclosure exactly once', () => {
     const once = withDisclosure('<b>מבצע</b>');
-    expect(once).toBe(`<b>מבצע</b>\n\n${DISCLOSURE}`);
+    expect(once).toBe(`<b>מבצע</b>\n\n🔗 קישור שותף`);
+    expect(DISCLOSURE).toBe('🔗 קישור שותף');
+    expect(once).not.toContain('<i>');
     expect(withDisclosure(once)).toBe(once);
+  });
+  it('never appends again to a post carrying the old long disclosure', () => {
+    const old = '<b>מבצע</b>\n\n<i>קישורי שותפים: אם תרכשו דרכם ייתכן שנקבל עמלה, בלי עלות נוספת עבורכם.</i>';
+    expect(withDisclosure(old)).toBe(old);
   });
   it('uses sendPhoto with caption and button when short enough', () => {
     const r = buildTelegramRequest(post({ image_url: 'https://x/i.jpg', button_text: 'לקנייה', button_url: 'https://iherb.pxf.io/x' }), '@c');
@@ -50,9 +56,13 @@ describe('Telegram disclosure and caption limit', () => {
     expect(r.payload).toMatchObject({ caption: withDisclosure('<b>מבצע</b>'), parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: 'לקנייה', url: 'https://iherb.pxf.io/x' }]] } });
   });
   it('falls back to sendMessage without preview when caption exceeds 1024', () => {
-    const r = buildTelegramRequest(post({ image_url: 'https://x/i.jpg', body_html: 'א'.repeat(1000) }), '@c');
+    const r = buildTelegramRequest(post({ image_url: 'https://x/i.jpg', body_html: 'א'.repeat(1020) }), '@c');
     expect(r.method).toBe('sendMessage');
     expect(r.payload).toMatchObject({ link_preview_options: { is_disabled: true } });
+  });
+  it('keeps a near-limit post as a photo caption now that the disclosure is short', () => {
+    const r = buildTelegramRequest(post({ image_url: 'https://x/i.jpg', body_html: 'א'.repeat(1000) }), '@c');
+    expect(r.method).toBe('sendPhoto');
   });
   it('builds iHerb and article tracking links', () => {
     expect(iherbDeeplink('tg-mg', 'https://www.iherb.com/pr/x/1?a=b')).toBe('https://iherb.pxf.io/c/3215306/1665867/19332?subId1=tg-mg&u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fx%2F1%3Fa%3Db');

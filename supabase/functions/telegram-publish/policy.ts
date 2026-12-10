@@ -1,5 +1,10 @@
 // Pure publishing rules for the Telegram deals channel (unit-tested from src/test).
-export const DISCLOSURE = "<i>קישורי שותפים: אם תרכשו דרכם ייתכן שנקבל עמלה, בלי עלות נוספת עבורכם.</i>";
+export const DISCLOSURE = "🔗 קישור שותף";
+// Texts that already mark a post as disclosed: the current short line and the old long italic line.
+const DISCLOSURE_MARKERS = [
+  DISCLOSURE,
+  "קישורי שותפים: אם תרכשו דרכם ייתכן שנקבל עמלה",
+];
 export const CAPTION_LIMIT = 1024;
 export const MESSAGE_LIMIT = 4096;
 export const MIN_GAP_MS = 3 * 60 * 60 * 1000;
@@ -12,7 +17,7 @@ export type TelegramPost = {
 
 export function withDisclosure(body: string): string {
   const trimmed = body.replace(/\s+$/, "");
-  if (trimmed.includes("קישורי שותפים: אם תרכשו דרכם ייתכן שנקבל עמלה")) return trimmed;
+  if (DISCLOSURE_MARKERS.some((m) => trimmed.includes(m))) return trimmed;
   return `${trimmed}\n\n${DISCLOSURE}`;
 }
 
