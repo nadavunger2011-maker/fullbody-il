@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Render and inspect the specified 1080×1350 Telegram coupon ad, update the /deals promo badge, test, publish and verify the live PNG.
+
 - [x] Add crawlable personal WhatsApp cards at the requested positions and a dismissible floating button on six Herbalife posts; preserve article sources and shop links; verify all 134 tests, six prerendered pages, desktop/mobile, click page attribution and the authenticated admin WhatsApp counter. Not published.
 
 - [x] Link the owner's Google Search Console connection for fullbody.co.il; verified owner access through the linked account.

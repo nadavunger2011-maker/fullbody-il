@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import heroImg from '@/assets/deals-hero.jpg';
 import { DEALS_TELEGRAM_URL, trackLead } from '@/lib/landingPages';
+import { useActivePromo } from '@/components/IherbDealBox';
 
 const benefits = [
   ['✅ כל דיל נבדק', 'מאמתים כל קוד מול האתר לפני שמפרסמים'],
@@ -18,6 +19,7 @@ function Cta() {
 }
 
 export default function DealsLanding() {
+  const { data: promo } = useActivePromo();
   return (
     <div dir="rtl" className="min-h-screen bg-background text-landing-ink">
       <Helmet>
@@ -30,7 +32,7 @@ export default function DealsLanding() {
           className="absolute inset-0 h-full w-full object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-t from-landing-ink via-landing-ink/60 to-transparent" />
         <div className="relative mx-auto max-w-2xl px-5 pt-14 pb-12 text-center">
-          <span className="inline-block rounded-full bg-landing-red-foreground/95 px-4 py-1.5 text-sm font-bold text-landing-red">🔥 בלאק פריידיי בדרך – הדילים יעלו קודם בערוץ</span>
+          <span className="inline-block rounded-full bg-landing-red-foreground/95 px-4 py-1.5 text-sm font-bold text-landing-red">{promo ? `עכשיו בערוץ: ${promo.headline}` : 'קודי הנחה לאייהרב – קודם בערוץ'}</span>
           <h1 className="mt-6 text-4xl sm:text-5xl font-extrabold leading-tight text-landing-red-foreground">הדילים הכי שווים על תוספים – לפני כולם</h1>
           <p className="mt-4 text-lg text-landing-red-foreground/90 leading-relaxed">ערוץ טלגרם עם דילים אמיתיים מאייהרב על חלבון, קריאטין, ויטמינים ועוד. בלי ספאם, בלי קופונים מזויפים – רק מה שבדקנו.</p>
           <div className="mt-8"><Cta /></div>
@@ -64,7 +66,7 @@ export default function DealsLanding() {
         </section>
 
         <section className="pb-12 text-center">
-          <p className="mb-4 text-lg font-bold">הבלאק פריידיי מתחיל קודם אצלנו</p>
+          <p className="mb-4 text-lg font-bold">הקוד הבא יעלה קודם בערוץ</p>
           <Cta />
         </section>
       </main>
