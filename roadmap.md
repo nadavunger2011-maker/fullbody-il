@@ -1,6 +1,7 @@
 # Roadmap
 
-- [ ] Improve only /deals for mobile Telegram joins; verify 390×844 top screenshot, sticky bar, tracking, FAQ, tests and publish with live HTTP 200.
+- [x] Improve only /deals for mobile Telegram joins; verify 390×844 top screenshot, sticky bar, all three CTA tracking events, FAQ and all 181 tests.
+- [ ] Confirm the newly published /deals version on the live domain (HTTP 200 already verified; waiting for the deployment to serve the new headline).
 
 - [x] Render and inspect the specified 1080×1350 Telegram coupon ad with verified Heebo fonts; update and test both /deals badge states, publish and confirm live PNG returns 200 image/png.
 
