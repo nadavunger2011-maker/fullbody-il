@@ -72,4 +72,4 @@
 - [ ] Enable cookbook delivery email after a working sender is supplied: current RESEND_API_KEY is rejected (401); verify fullbody.co.il sender and replace the key, or configure a Lovable email domain. No delivery claim is shown.
 
 ## Cookbook Telegram invitations
-- [ ] Add scoped thanks, no-promo, list and recipe CTAs with single-event source attribution; run tests, publish, verify mobile production clicks and remove own QA events.
+- [x] Add scoped thanks, no-promo, list and recipe CTAs; all 211 tests pass. Published and verified at 390×844: each CTA records one telegram_click with its source in exit_destination; screenshots inspected and own QA events removed.
