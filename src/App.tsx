@@ -50,6 +50,7 @@ const PlanWizard = lazy(() => import("./pages/PlanWizard"));
 const DailyDashboard = lazy(() => import("./pages/DailyDashboard"));
 const CarouselStudio = lazy(() => import("./pages/CarouselStudio"));
 const IherbCoupon = lazy(() => import("./pages/IherbCoupon"));
+const ProteinCookbook = lazy(() => import("./pages/ProteinCookbook"));
 const DealsLanding = lazy(() => import("./pages/landing/DealsLanding"));
 const HerbalifeLanding = lazy(() => import("./pages/landing/HerbalifeLanding"));
 const FirstVisitModal = lazy(() => import("@/components/FirstVisitModal"));
@@ -115,6 +116,7 @@ function AppContent() {
   const location = useLocation();
   const isCalculator = location.pathname === "/calculator" || location.pathname === "/protein-calculator";
   const isRecipes = location.pathname === "/recipes";
+  const isCookbook = location.pathname === "/protein-recipes";
   const isProtocol = location.pathname === "/protocol";
   const isChocolateCake = location.pathname === "/blog/chocolate-cake-protocol";
   const isSweets = location.pathname.startsWith("/sweets");
@@ -133,6 +135,7 @@ function AppContent() {
           <Route path="/calculator" element={<ProteinCalculator />} />
           <Route path="/protein-calculator" element={<ProteinCalculator />} />
           <Route path="/recipes" element={<Recipes />} />
+          <Route path="/protein-recipes" element={<ProteinCookbook />} />
           <Route path="/iherb-coupon" element={<IherbCoupon />} />
           <Route path="/deals" element={<DealsLanding />} />
           <Route path="/herbalife" element={<HerbalifeLanding />} />
@@ -200,8 +203,8 @@ function AppContent() {
         </Routes>
       </Suspense>
       <Suspense fallback={null}>
-        {!isLanding && !isCalculator && !isRecipes && !isProtocol && !isChocolateCake && !isSweets && !hasHerbalifeCta(location.pathname.replace(/^\/blog\//, '').replace(/\/$/, '')) && <WhatsAppButton />}
-        {!isLanding && <TelegramCouponPopup />}
+        {!isCookbook && !isLanding && !isCalculator && !isRecipes && !isProtocol && !isChocolateCake && !isSweets && !hasHerbalifeCta(location.pathname.replace(/^\/blog\//, '').replace(/\/$/, '')) && <WhatsAppButton />}
+        {!isCookbook && !isLanding && <TelegramCouponPopup />}
         <CookieNotice />
       </Suspense>
     </>

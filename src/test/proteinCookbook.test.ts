@@ -1,0 +1,49 @@
+import { describe,it,expect,vi,beforeEach } from 'vitest';
+import { cookbookProducts,cookbookRecipes,cookbookAffiliate,scaleIngredient,shoppingProducts,ingredientLabel } from '@/data/proteinCookbook';
+import { classifyOutbound } from '@/lib/outboundClicks';
+const { insert } = vi.hoisted(()=>({insert:vi.fn().mockResolvedValue({error:null})}));
+vi.mock('@/integrations/supabase/client',()=>({supabase:{from:vi.fn(()=>({insert}))}}));
+import { cookbookUnlockSchema,unlockCookbook,COOKBOOK_CONSENT } from '@/lib/proteinCookbook';
+describe('cookbook approved data and affiliate links',()=>{
+ it('has fifteen unique recipes and exactly the three approved free recipes',()=>{
+ expect(cookbookRecipes).toHaveLength(15);expect(new Set(cookbookRecipes.map(r=>r.id)).size).toBe(15);
+ expect(cookbookRecipes.filter(r=>r.free).map(r=>r.id)).toEqual(['choco-pb-shake','choco-overnight-oats','protein-brownies']);
+ });
+ it('has the fourteen allowed iHerb destinations, with each product key defined',()=>{
+ const allowedIds=['27509','82707','9858','27527','74271','89516','89504','38245','77017','79887','79888','80993','73340','99195'];
+ expect(Object.values(cookbookProducts).map(p=>p.url.split('/').pop())).toEqual(allowedIds);
+ for(const r of cookbookRecipes){expect(r.ingredients.length).toBeGreaterThan(0);expect(r.steps.length).toBeGreaterThan(0);expect(r.baseServings).toBeGreaterThan(0);
+ for(const i of r.ingredients){expect(i.amount).toBeGreaterThan(0);if(i.product)expect(cookbookProducts[i.product]).toBeDefined();}if(r.tipProduct)expect(cookbookProducts[r.tipProduct]).toBeDefined();}
+ });
+ it('builds only allowed encoded URLs with recipe and list attribution, recognized by the existing tracker',()=>{
+ for(const key of Object.keys(cookbookProducts) as (keyof typeof cookbookProducts)[]){
+ for(const r of [...cookbookRecipes.map(r=>r.id),'list']){const href=cookbookAffiliate(key,r),url=new URL(href);expect(url.origin+url.pathname).toBe('https://iherb.pxf.io/c/3215306/1665867/19332');expect(url.searchParams.get('subId1')).toBe(`cookbook-${r}`);expect(url.searchParams.get('u')).toBe(cookbookProducts[key].url);expect(classifyOutbound(href)).toBe('affiliate_click');}
+ }expect(()=>cookbookAffiliate('whey','unapproved-id')).toThrow();
+ });
+ it('scales both quantity and secondary grams, preserving per-serving macros',()=>{
+ const shake=cookbookRecipes[0];expect(scaleIngredient(shake.ingredients[0],2,1)).toMatchObject({amount:2,grams:60});
+ expect(scaleIngredient(shake.ingredients[2],3,1).amount).toBe(1.5);
+ expect(scaleIngredient(shake.ingredients[4],2,1)).toMatchObject({amount:8,amountMax:10});
+ const bars=cookbookRecipes.find(r=>r.id==='homemade-bars')!;expect(scaleIngredient(bars.ingredients[1],4,8)).toMatchObject({amount:1.5,grams:45});
+ expect(shake.macros).toEqual({kcal:340,protein:39,carbs:34,fat:6});expect(()=>scaleIngredient(shake.ingredients[0],0,1)).toThrow();
+ });
+ it('keeps unknown grocery quantities labeled and aggregates products without duplicates',()=>{
+ expect(ingredientLabel(cookbookRecipes[2].ingredients[4])).toBe('קרח');
+ const keys=shoppingProducts(['choco-pb-shake','choco-overnight-oats']);expect(keys).toEqual(['whey','pb2','oats','chia','cacao']);expect(shoppingProducts(['unknown'])).toEqual([]);
+ });
+});
+describe('email gate consent and privacy',()=>{
+ beforeEach(()=>{insert.mockClear();insert.mockResolvedValue({error:null});window.history.replaceState(null,'','/protein-recipes?utm_source=qa&utm_campaign=cookbook-qa');});
+ it('validates and normalizes email, rejects invalid email and long names',()=>{
+ expect(cookbookUnlockSchema.parse({email:' TEST@Example.COM ',marketing_consent:false}).email).toBe('test@example.com');
+ expect(cookbookUnlockSchema.safeParse({email:'not-email',marketing_consent:false}).success).toBe(false);
+ expect(cookbookUnlockSchema.safeParse({email:'a@b.com',first_name:'a'.repeat(81),marketing_consent:false}).success).toBe(false);
+ });
+ it.each([false,true])('unlocks with consent %s and records only the explicit consent, without PII in analytics',async consent=>{
+ localStorage.setItem('identified_user_email','private@example.com');
+ await unlockCookbook({email:'Person@Example.com',first_name:'שם',marketing_consent:consent});
+ expect(insert.mock.calls[0][0]).toMatchObject({email:'person@example.com',marketing_consent:consent,consent_text:COOKBOOK_CONSENT,source:'protein-cookbook',utm_source:'qa',utm_campaign:'cookbook-qa'});
+ expect(insert.mock.calls[1][0]).toEqual({event_type:'cookbook_unlock',page_path:'/protein-recipes',utm_source:'qa',utm_medium:null,utm_campaign:'cookbook-qa',utm_content:null});
+ });
+ it('does not report an unlock if saving fails',async()=>{insert.mockResolvedValueOnce({error:{message:'no'}});await expect(unlockCookbook({email:'a@example.com',marketing_consent:false})).rejects.toThrow();expect(insert).toHaveBeenCalledTimes(1);});
+});

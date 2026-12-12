@@ -57,3 +57,8 @@
 
 - [x] Replace the lead popup with a non-blocking Telegram coupon card; 175 tests pass, mobile/desktop and frequency/exclusions verified, outbound popup attribution saved; admin exact 7/30-day counts added.
 - [x] Publish the Telegram coupon popup; live mobile browser verified on fullbody.co.il/blog/creatine-guide, including dismissal and suppression of the Telegram sticky bar.
+
+## Protein cookbook
+- [x] Add approved data, fifteen food photographs and isolated noindex cookbook.
+- [x] Store validated, deduplicated subscribers with explicit marketing consent and no public reads.
+- [ ] Verify interactions, affiliate tracking, mobile screenshots and all tests; publish and verify production.

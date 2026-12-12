@@ -28,6 +28,7 @@ export type Database = {
           spend: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           campaign?: string | null
           clicks?: number | null
@@ -88,6 +89,7 @@ export type Database = {
           variant_id: string | null
           variant_title: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string | null
@@ -160,6 +162,7 @@ export type Database = {
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -203,6 +206,7 @@ export type Database = {
           topic_key: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           category_id: string
@@ -264,6 +268,7 @@ export type Database = {
           old_slug: string
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           new_slug: string
@@ -278,6 +283,49 @@ export type Database = {
         }
         Relationships: []
       }
+      cookbook_subscribers: {
+        Row: {
+          consent_text: string
+          created_at: string
+          email: string
+          first_name: string | null
+          id: string
+          marketing_consent: boolean
+          source: string
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          consent_text?: string
+          created_at?: string
+          email: string
+          first_name?: string | null
+          id?: string
+          marketing_consent?: boolean
+          source?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          consent_text?: string
+          created_at?: string
+          email?: string
+          first_name?: string | null
+          id?: string
+          marketing_consent?: boolean
+          source?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Relationships: []
+      }
       daily_checkins: {
         Row: {
           checkin_date: string
@@ -289,6 +337,7 @@ export type Database = {
           updated_at: string
           workout_done: boolean
         }
+        ComputedFields: never
         Insert: {
           checkin_date: string
           created_at?: string
@@ -330,6 +379,7 @@ export type Database = {
           status: string
           template: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -366,6 +416,7 @@ export type Database = {
           local_date: string
           post_id: string
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string
           local_date: string
@@ -407,6 +458,7 @@ export type Database = {
           target_calories: number | null
           weight: number | null
         }
+        ComputedFields: never
         Insert: {
           activity?: number | null
           age?: number | null
@@ -457,6 +509,7 @@ export type Database = {
           lead_id: string | null
           results_data: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           form_data?: Json | null
@@ -495,6 +548,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -543,6 +597,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           badges?: string[]
           calories?: number
@@ -596,6 +651,7 @@ export type Database = {
           sub_id: string
           target_url: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -640,6 +696,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           caption: string
           created_at?: string
@@ -692,6 +749,7 @@ export type Database = {
           telegram_message_id: number | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           body_html: string
           button_text?: string | null
@@ -730,6 +788,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -752,7 +811,7 @@ export type Database = {
         Returns: boolean
       }
       claim_telegram_post: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           body_html: string
           button_text: string | null
