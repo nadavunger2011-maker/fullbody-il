@@ -67,4 +67,6 @@
 - [x] Add calorie card badges, isolated landing/thanks pages and shared consent-safe signup with UTM/source.
 - [x] Verify email capability: no Lovable email domain; existing Resend key returns 401 from deployed probe. Do not send or promise delivery.
 - [x] Render and inspect four requested static dessert creatives with local Heebo; exact RTL text and story safe areas verified.
-- [ ] Run all tests, publish, verify mobile signup/thanks and PNG URLs; remove only own QA data.
+- [x] All 204 tests pass; published and verified 390×844 live signup with source/UTMs and unchecked consent, thanks/unlock and all four PNG URLs (200 image/png). Screenshots inspected; own QA data removed.
+
+- [ ] Enable cookbook delivery email after a working sender is supplied: current RESEND_API_KEY is rejected (401); verify fullbody.co.il sender and replace the key, or configure a Lovable email domain. No delivery claim is shown.
