@@ -61,4 +61,4 @@
 ## Protein cookbook
 - [x] Add approved data, fifteen food photographs and isolated noindex cookbook.
 - [x] Store validated, deduplicated subscribers with explicit marketing consent and no public reads.
-- [ ] Verify interactions, affiliate tracking, mobile screenshots and all tests; publish and verify production.
+- [x] Verify all fifteen recipe views, scaling, print, list/favorites/search, consent-free live submission, duplicate/privacy rules and affiliate_click; 190 tests pass; mobile screenshots inspected; production HTTP 200 and rendered cookbook verified. QA rows removed.
