@@ -9,6 +9,7 @@ ROOT=Path(__file__).resolve().parents[2]
 TEMP=Path('/tmp/dessert-creatives'); TEMP.mkdir(parents=True,exist_ok=True)
 OUT=ROOT/'public/images/ads/desserts'; OUT.mkdir(parents=True,exist_ok=True)
 SPECS=[
+ ('mug-brownie-feed.png','mug-brownie',"בראוני עם 38 ג' חלבון",'330 קק"ל · 5 דקות במיקרוגל','ספר מתכונים חינם ←',1350),
  ('brownie-feed.png','protein-brownies','לא להאמין שזה בראוני',"9 ג' חלבון · 110 קק\"ל לריבוע",'ספר מתכונים חינם ←',1350),
  ('icecream-feed.png','protein-ice-cream',"גלידת שוקולד עם 29 ג' חלבון",'285 קק"ל למנה · 4 מרכיבים','',1350),
  ('cheesecake-feed.png','cheesecake-cup',"עוגת גבינה בכוס. בלי אפייה. 28 ג' חלבון.",'305 קק"ל','',1350),

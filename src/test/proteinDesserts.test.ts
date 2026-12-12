@@ -3,6 +3,7 @@ import { dessertRecipes, DESSERT_HERO_ID, DESSERT_SUBTITLE } from '@/lib/protein
 
 describe('dessert funnel per-serving nutrition',()=>{
  it.each([
+  ['mug-brownie',330,38],
   ['protein-ice-cream',285,29],
   ['cheesecake-cup',305,28],
   ['cookie-dough-cup',270,23],
@@ -11,11 +12,10 @@ describe('dessert funnel per-serving nutrition',()=>{
   expect(recipe?.macros.kcal).toBe(kcal);
   expect(recipe?.macros.protein).toBe(protein);
  });
- it('leads with the ice cream and drops the brownie tile, without rounding',()=>{
-  expect(dessertRecipes.map(r=>r.id)).toEqual(['protein-ice-cream','cheesecake-cup','cookie-dough-cup']);
-  expect(DESSERT_HERO_ID).toBe('protein-ice-cream');
-  expect(DESSERT_SUBTITLE).toContain("29 ג' חלבון");
-  expect(DESSERT_SUBTITLE).toContain("28 ג' חלבון");
-  expect(DESSERT_SUBTITLE).not.toMatch(/30|בראוני/);
+ it('leads with the mug brownie photo and tile without rounding any protein values',()=>{
+  expect(dessertRecipes.map(r=>r.id)).toEqual(['mug-brownie','protein-ice-cream','cheesecake-cup','cookie-dough-cup']);
+  expect(DESSERT_HERO_ID).toBe('mug-brownie');
+  expect(DESSERT_SUBTITLE).toBe("בראוני בספל עם 38 ג' חלבון. גלידת שוקולד עם 29 ג'. 5 דקות, גם אם מעולם לא הכנתם קינוח.");
+  expect(DESSERT_SUBTITLE).not.toContain('30');
  });
 });

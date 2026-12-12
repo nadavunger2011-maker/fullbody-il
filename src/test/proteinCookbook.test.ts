@@ -18,12 +18,18 @@ describe('cookbook approved data and affiliate links',()=>{
  });
  it('honors explicit protein sorting instead of free-first ordering',()=>{
  const ordered=sortCookbookRecipes(cookbookRecipes,'protein');
- expect(ordered.map(r=>r.macros.protein)).toEqual([39,38,38,36,30,30,29,29,28,24,23,21,16,9,7]);
- expect(ordered[2].id).toBe('vanilla-pancakes');
+ expect(ordered.map(r=>r.macros.protein)).toEqual([39,38,38,38,36,30,30,29,29,28,24,23,21,16,9,7]);
+ expect(ordered.slice(0,4).map(r=>r.id)).toEqual(['choco-pb-shake','choco-overnight-oats','vanilla-pancakes','mug-brownie']);
  });
- it('has fifteen unique recipes and exactly the three approved free recipes',()=>{
- expect(cookbookRecipes).toHaveLength(15);expect(new Set(cookbookRecipes.map(r=>r.id)).size).toBe(15);
+ it('has sixteen unique recipes and exactly the three approved free recipes',()=>{
+ expect(cookbookRecipes).toHaveLength(16);expect(new Set(cookbookRecipes.map(r=>r.id)).size).toBe(16);
  expect(cookbookRecipes.filter(r=>r.free).map(r=>r.id)).toEqual(['choco-pb-shake','choco-overnight-oats','protein-brownies']);
+ });
+ it('adds the approved locked microwave mug brownie with exact nutrition and method',()=>{
+ const mug=cookbookRecipes.find(r=>r.id==='mug-brownie');
+ expect(mug).toMatchObject({category:'קינוחים',title:'בראוני בספל',time:"5 דק'",baseServings:1,tags:['מיקרווגל'],free:false,macros:{kcal:330,protein:38,carbs:12,fat:15}});
+ expect(mug?.ingredients.map(i=>[i.amount,i.unit,i.product])).toEqual([[1,'סקופ','whey'],[15,"ג'",'almond'],[1,'כפית','cacao'],[1,'',undefined],[2,'כפות',undefined],[.5,'כפית',undefined],[1,'כפית','sweet'],[5,"ג'",'chips']]);
+ expect(mug?.steps).toEqual(['מערבבים בספל גדול את היבשים.','מוסיפים ביצה ויוגורט ומערבבים עד שאין גושים.','מפזרים צ\'יפס מלמעלה.','מיקרוגל 60–80 שניות – המרכז צריך להישאר מעט רך.']);
  });
  it('has the fourteen allowed iHerb destinations, with each product key defined',()=>{
  const allowedIds=['27509','82707','9858','27527','74271','89516','89504','38245','77017','79887','79888','80993','73340','99195'];
