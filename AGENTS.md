@@ -33,3 +33,4 @@ New Instagram batches keep their slide specifications and captions together in r
 - Cookbook product destinations and recipe quantities come from proteinCookbook.ts; all affiliate links use its allowlisted helper and rely on the global outbound classifier, avoiding double tracking.
 - Prerender /protein-recipes with noindex but do not add discovery links or sitemap entries until approved; keep unrelated route output unchanged.
 - Cookbook default sorting uses the immutable free flag, not unlock state; explicit protein sorting overrides it so unlocking never rearranges the list.
+- Dessert funnel: isolated/noindex; shared data/photos/signup. Only unlock=1 unlocks; no PII or false mail claims. Render Heebo ads via scripts/ads/render_protein_desserts.py.

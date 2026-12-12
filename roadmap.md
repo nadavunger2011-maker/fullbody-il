@@ -62,3 +62,9 @@
 - [x] Add approved data, fifteen food photographs and isolated noindex cookbook.
 - [x] Store validated, deduplicated subscribers with explicit marketing consent and no public reads.
 - [x] Verify all fifteen recipe views, scaling, print, list/favorites/search, consent-free live submission, duplicate/privacy rules and affiliate_click; 190 tests pass; mobile screenshots inspected; production HTTP 200 and rendered cookbook verified. QA rows removed.
+
+## Protein dessert funnel
+- [x] Add calorie card badges, isolated landing/thanks pages and shared consent-safe signup with UTM/source.
+- [x] Verify email capability: no Lovable email domain; existing Resend key returns 401 from deployed probe. Do not send or promise delivery.
+- [x] Render and inspect four requested static dessert creatives with local Heebo; exact RTL text and story safe areas verified.
+- [ ] Run all tests, publish, verify mobile signup/thanks and PNG URLs; remove only own QA data.

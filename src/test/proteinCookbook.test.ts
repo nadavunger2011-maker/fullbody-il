@@ -3,7 +3,7 @@ import { cookbookProducts,cookbookRecipes,cookbookCategories,cookbookAffiliate,s
 import { classifyOutbound } from '@/lib/outboundClicks';
 const { insert } = vi.hoisted(()=>({insert:vi.fn().mockResolvedValue({error:null})}));
 vi.mock('@/integrations/supabase/client',()=>({supabase:{from:vi.fn(()=>({insert}))}}));
-import { cookbookUnlockSchema,unlockCookbook,COOKBOOK_CONSENT } from '@/lib/proteinCookbook';
+import { cookbookUnlockSchema,unlockCookbook,COOKBOOK_CONSENT, cookbookIsUnlocked, saveCookbookUnlock, COOKBOOK_UNLOCK_KEY } from '@/lib/proteinCookbook';
 describe('cookbook approved data and affiliate links',()=>{
  it('puts the three free recipes first in default order without changing the source order',()=>{
  const original=cookbookRecipes.map(r=>r.id);
@@ -59,7 +59,22 @@ describe('email gate consent and privacy',()=>{
  localStorage.setItem('identified_user_email','private@example.com');
  await unlockCookbook({email:'Person@Example.com',first_name:'שם',marketing_consent:consent});
  expect(insert.mock.calls[0][0]).toMatchObject({email:'person@example.com',marketing_consent:consent,consent_text:COOKBOOK_CONSENT,source:'protein-cookbook',utm_source:'qa',utm_campaign:'cookbook-qa'});
- expect(insert.mock.calls[1][0]).toEqual({event_type:'cookbook_unlock',page_path:'/protein-recipes',utm_source:'qa',utm_medium:null,utm_campaign:'cookbook-qa',utm_content:null});
+ expect(insert.mock.calls[1][0]).toEqual({event_type:'cookbook_unlock',page_path:'/protein-recipes',source:'protein-cookbook',utm_source:'qa',utm_medium:null,utm_campaign:'cookbook-qa',utm_content:null});
+ });
+ it('preserves dessert landing source and all URL UTMs without analytics PII',async()=>{
+ window.history.replaceState(null,'','/protein-desserts?utm_source=meta&utm_medium=paid&utm_campaign=desserts&utm_content=brownie');
+ await unlockCookbook({email:'Person@Example.com',marketing_consent:false},'protein-desserts');
+ expect(insert.mock.calls[0][0]).toMatchObject({source:'protein-desserts',utm_source:'meta',utm_medium:'paid',utm_campaign:'desserts',utm_content:'brownie',marketing_consent:false});
+ expect(insert.mock.calls[1][0]).toEqual({event_type:'cookbook_unlock',page_path:'/protein-desserts',source:'protein-desserts',utm_source:'meta',utm_medium:'paid',utm_campaign:'desserts',utm_content:'brownie'});
+ });
+ it('unlocks from the email URL and keeps access after the parameter is removed',()=>{
+ localStorage.removeItem(COOKBOOK_UNLOCK_KEY);window.history.replaceState(null,'','/protein-recipes?unlock=1');
+ expect(cookbookIsUnlocked()).toBe(true);expect(localStorage.getItem(COOKBOOK_UNLOCK_KEY)).toBe('1');
+ window.history.replaceState(null,'','/protein-recipes');expect(cookbookIsUnlocked()).toBe(true);
+ });
+ it('does not unlock for other parameter values',()=>{
+ localStorage.removeItem(COOKBOOK_UNLOCK_KEY);window.history.replaceState(null,'','/protein-recipes?unlock=0');expect(cookbookIsUnlocked()).toBe(false);
+ saveCookbookUnlock();expect(cookbookIsUnlocked()).toBe(true);
  });
  it('does not report an unlock if saving fails',async()=>{insert.mockResolvedValueOnce({error:{message:'no'}});await expect(unlockCookbook({email:'a@example.com',marketing_consent:false})).rejects.toThrow();expect(insert).toHaveBeenCalledTimes(1);});
 });

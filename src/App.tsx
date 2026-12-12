@@ -50,6 +50,8 @@ const PlanWizard = lazy(() => import("./pages/PlanWizard"));
 const DailyDashboard = lazy(() => import("./pages/DailyDashboard"));
 const CarouselStudio = lazy(() => import("./pages/CarouselStudio"));
 const IherbCoupon = lazy(() => import("./pages/IherbCoupon"));
+const ProteinDesserts = lazy(() => import("./pages/ProteinDesserts"));
+const ProteinCookbookThanks = lazy(() => import("./pages/ProteinCookbookThanks"));
 const ProteinCookbook = lazy(() => import("./pages/ProteinCookbook"));
 const DealsLanding = lazy(() => import("./pages/landing/DealsLanding"));
 const HerbalifeLanding = lazy(() => import("./pages/landing/HerbalifeLanding"));
@@ -116,7 +118,7 @@ function AppContent() {
   const location = useLocation();
   const isCalculator = location.pathname === "/calculator" || location.pathname === "/protein-calculator";
   const isRecipes = location.pathname === "/recipes";
-  const isCookbook = location.pathname === "/protein-recipes";
+  const isCookbook = location.pathname === "/protein-recipes" || location.pathname === "/protein-recipes/thanks" || location.pathname === "/protein-desserts";
   const isProtocol = location.pathname === "/protocol";
   const isChocolateCake = location.pathname === "/blog/chocolate-cake-protocol";
   const isSweets = location.pathname.startsWith("/sweets");
@@ -136,6 +138,8 @@ function AppContent() {
           <Route path="/protein-calculator" element={<ProteinCalculator />} />
           <Route path="/recipes" element={<Recipes />} />
           <Route path="/protein-recipes" element={<ProteinCookbook />} />
+          <Route path="/protein-desserts" element={<ProteinDesserts />} />
+          <Route path="/protein-recipes/thanks" element={<ProteinCookbookThanks />} />
           <Route path="/iherb-coupon" element={<IherbCoupon />} />
           <Route path="/deals" element={<DealsLanding />} />
           <Route path="/herbalife" element={<HerbalifeLanding />} />

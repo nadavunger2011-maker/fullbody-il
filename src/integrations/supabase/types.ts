@@ -77,6 +77,7 @@ export type Database = {
           referrer: string | null
           screen_width: number | null
           session_id: string | null
+          source: string | null
           user_agent: string | null
           user_email: string | null
           user_name: string | null
@@ -109,6 +110,7 @@ export type Database = {
           referrer?: string | null
           screen_width?: number | null
           session_id?: string | null
+          source?: string | null
           user_agent?: string | null
           user_email?: string | null
           user_name?: string | null
@@ -140,6 +142,7 @@ export type Database = {
           referrer?: string | null
           screen_width?: number | null
           session_id?: string | null
+          source?: string | null
           user_agent?: string | null
           user_email?: string | null
           user_name?: string | null
