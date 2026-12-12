@@ -70,3 +70,6 @@
 - [x] All 204 tests pass; published and verified 390×844 live signup with source/UTMs and unchecked consent, thanks/unlock and all four PNG URLs (200 image/png). Screenshots inspected; own QA data removed.
 
 - [ ] Enable cookbook delivery email after a working sender is supplied: current RESEND_API_KEY is rejected (401); verify fullbody.co.il sender and replace the key, or configure a Lovable email domain. No delivery claim is shown.
+
+## Cookbook Telegram invitations
+- [ ] Add scoped thanks, no-promo, list and recipe CTAs with single-event source attribution; run tests, publish, verify mobile production clicks and remove own QA events.

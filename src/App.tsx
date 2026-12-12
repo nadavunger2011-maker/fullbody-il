@@ -10,6 +10,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import CookieNotice from "@/components/CookieNotice";
 import { trackPageView, trackEvent } from "@/lib/analytics";
 import { classifyOutbound } from "@/lib/outboundClicks";
+import { cookbookTelegramDestination } from "@/lib/cookbookTelegram";
 import { isLandingPath } from "@/lib/landingPages";
 import { hasHerbalifeCta } from "@/lib/herbalifeWhatsApp";
 import { trackPageView as trackFBPageView } from "@/lib/fbPixel";
@@ -84,7 +85,7 @@ function AnalyticsListener() {
       trackEvent({
         event_type: kind,
         page_path: window.location.pathname,
-        exit_destination: a.href.slice(0, 500),
+        exit_destination: (kind === 'telegram_click' ? cookbookTelegramDestination(a.href, window.location.pathname, a.getAttribute('data-cookbook-telegram-source')) : a.href).slice(0, 500),
         product_title: (a.textContent || '').trim().slice(0, 120) || undefined,
       });
       if (kind === 'telegram_click' && a.hasAttribute('data-telegram-popup-join')) {

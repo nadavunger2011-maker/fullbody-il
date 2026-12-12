@@ -1,0 +1,1 @@
+- Cookbook Telegram buttons share CookbookTelegram; only allowed cookbook sources are appended to the existing global outbound event destination, avoiding duplicate events and changes to other pages.
