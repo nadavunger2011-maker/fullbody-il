@@ -39,6 +39,9 @@ export const cookbookRecipes: CookbookRecipe[] = [
  recipe('cheesecake-cup','קינוחים','עוגת גבינה בכוס',"10 דק' + שעה",2,['בלי אפייה'],false,[ing(30,"ג'",'שיבולת שועל (טחונה)','oats'),ing(20,"ג'",cookbookProducts.almond.label,'almond'),ing(2,'כפיות','סילאן',undefined,10),ing(250,"ג'",'גבינה לבנה 5%'),ing(1,'סקופ',cookbookProducts.isoVan.label,'isoVan',30),ing(1,'כף',cookbookProducts.sweet.label,'sweet'),{...ing(1,'','פירות יער לקישוט'),qualitative:true}],['בסיס: מערבבים שיבולת טחונה, קמח שקדים וסילאן לפירורים לחים.','מחלקים לשתי כוסות ולוחצים.','קרם: מערבבים גבינה, אבקה וממתיק עד שחלק.','יוצקים, מקררים שעה ומקשטים.'],'אפשר להחליף את הגבינה ביוגורט יווני לטעם חמצמץ.',[305,28,22,12]),
 ];
 export const cookbookCategories = ['הכול','שייקים','ארוחות בוקר','נשנושים','קינוחים'];
+export function sortCookbookRecipes(recipes:CookbookRecipe[], sort:string=''):CookbookRecipe[] {
+ return [...recipes].sort((a,b)=>sort==='protein'?b.macros.protein-a.macros.protein:Number(b.free)-Number(a.free));
+}
 export function cookbookAffiliate(key:ProductKey, recipeId:string|'list') {
  if (recipeId !== 'list' && !cookbookRecipes.some(r=>r.id===recipeId)) throw new Error('Unknown recipe');
  return `https://iherb.pxf.io/c/3215306/1665867/19332?subId1=cookbook-${recipeId}&u=${encodeURIComponent(cookbookProducts[key].url)}`;

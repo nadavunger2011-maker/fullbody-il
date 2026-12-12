@@ -1,10 +1,26 @@
 import { describe,it,expect,vi,beforeEach } from 'vitest';
-import { cookbookProducts,cookbookRecipes,cookbookAffiliate,scaleIngredient,shoppingProducts,ingredientLabel } from '@/data/proteinCookbook';
+import { cookbookProducts,cookbookRecipes,cookbookCategories,cookbookAffiliate,scaleIngredient,shoppingProducts,ingredientLabel,sortCookbookRecipes } from '@/data/proteinCookbook';
 import { classifyOutbound } from '@/lib/outboundClicks';
 const { insert } = vi.hoisted(()=>({insert:vi.fn().mockResolvedValue({error:null})}));
 vi.mock('@/integrations/supabase/client',()=>({supabase:{from:vi.fn(()=>({insert}))}}));
 import { cookbookUnlockSchema,unlockCookbook,COOKBOOK_CONSENT } from '@/lib/proteinCookbook';
 describe('cookbook approved data and affiliate links',()=>{
+ it('puts the three free recipes first in default order without changing the source order',()=>{
+ const original=cookbookRecipes.map(r=>r.id);
+ const ordered=sortCookbookRecipes(cookbookRecipes);
+ expect(ordered.slice(0,3).map(r=>r.id)).toEqual(['choco-pb-shake','choco-overnight-oats','protein-brownies']);
+ expect(ordered.slice(3).map(r=>r.id)).toEqual(cookbookRecipes.filter(r=>!r.free).map(r=>r.id));
+ expect(cookbookRecipes.map(r=>r.id)).toEqual(original);
+ });
+ it.each(cookbookCategories)('keeps free recipes first within the %s category',category=>{
+ const filtered=cookbookRecipes.filter(r=>category==='הכול'||r.category===category);
+ expect(sortCookbookRecipes(filtered).map(r=>r.id)).toEqual([...filtered.filter(r=>r.free),...filtered.filter(r=>!r.free)].map(r=>r.id));
+ });
+ it('honors explicit protein sorting instead of free-first ordering',()=>{
+ const ordered=sortCookbookRecipes(cookbookRecipes,'protein');
+ expect(ordered.map(r=>r.macros.protein)).toEqual([39,38,38,36,30,30,29,29,28,24,23,21,16,9,7]);
+ expect(ordered[2].id).toBe('vanilla-pancakes');
+ });
  it('has fifteen unique recipes and exactly the three approved free recipes',()=>{
  expect(cookbookRecipes).toHaveLength(15);expect(new Set(cookbookRecipes.map(r=>r.id)).size).toBe(15);
  expect(cookbookRecipes.filter(r=>r.free).map(r=>r.id)).toEqual(['choco-pb-shake','choco-overnight-oats','protein-brownies']);

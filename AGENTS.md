@@ -32,3 +32,4 @@ New Instagram batches keep their slide specifications and captions together in r
 - Cookbook subscriber inserts use database validation and serialized duplicate suppression, never expose reads or change an existing subscriber's consent on resubmission; cookbook_unlock inserts analytics directly without identified-user enrichment to keep PII out.
 - Cookbook product destinations and recipe quantities come from proteinCookbook.ts; all affiliate links use its allowlisted helper and rely on the global outbound classifier, avoiding double tracking.
 - Prerender /protein-recipes with noindex but do not add discovery links or sitemap entries until approved; keep unrelated route output unchanged.
+- Cookbook default sorting uses the immutable free flag, not unlock state; explicit protein sorting overrides it so unlocking never rearranges the list.

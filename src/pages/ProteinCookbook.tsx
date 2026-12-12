@@ -9,7 +9,7 @@ import { useActivePromo } from '@/components/IherbDealBox';
 import { withCouponSubId, AFFILIATE_REL } from '@/lib/iherbCoupon';
 import { COOKBOOK_AFFILIATE_DISCLOSURE } from '@/lib/business';
 import { cookbookUnlockSchema, COOKBOOK_CONSENT, unlockCookbook, readCookbookList } from '@/lib/proteinCookbook';
-import { cookbookRecipes, cookbookProducts, cookbookCategories, cookbookAffiliate, scaleIngredient, ingredientLabel, shoppingProducts, type CookbookRecipe, type ProductKey } from '@/data/proteinCookbook';
+import { cookbookRecipes, cookbookProducts, cookbookCategories, cookbookAffiliate, scaleIngredient, ingredientLabel, shoppingProducts, sortCookbookRecipes, type CookbookRecipe, type ProductKey } from '@/data/proteinCookbook';
 import './proteinCookbook.css';
 
 const pointers = import.meta.glob<{default:{url:string}}>('../assets/cookbook/*.asset.json', {eager:true});
@@ -61,7 +61,7 @@ export default function ProteinCookbook() {
  const update=(key:string,value:string)=>setParams(p=>{const next=new URLSearchParams(p);value?next.set(key,value):next.delete(key);return next;},{replace:true});
  const open=(r:CookbookRecipe)=>{update('recipe',r.id);if(!r.free&&!unlocked)setGate(true);};
  const close=()=>{setGate(false);update('recipe','');};
- const visible=cookbookRecipes.filter(r=>(category==='הכול'||r.category===category)&&(!onlyFavorites||favorites.includes(r.id))&&`${r.title} ${r.category} ${r.tags.join(' ')}`.includes(search.trim())).sort((a,b)=>sort==='protein'?b.macros.protein-a.macros.protein:0);
+ const visible=sortCookbookRecipes(cookbookRecipes.filter(r=>(category==='הכול'||r.category===category)&&(!onlyFavorites||favorites.includes(r.id))&&`${r.title} ${r.category} ${r.tags.join(' ')}`.includes(search.trim())),sort);
  const accessible=selected&&(selected.free||unlocked);
  return <main className="cookbook ckb-page" dir="rtl"><Helmet><title>ספר מתכוני החלבון של FullBody</title><meta name="robots" content="noindex, nofollow"/></Helmet><header className="ckb-header"><span className="ckb-brand" dir="ltr">Full<span>Body</span><small>THE PROTEIN COOKBOOK</small></span><div><button className={onlyFavorites?'ckb-icon ckb-active':'ckb-icon'} aria-label="הצגת מועדפים" onClick={()=>update('favorites',onlyFavorites?'':'1')}><Heart size={21}/></button><button className="ckb-list-button" onClick={()=>setShopping(true)}><ShoppingBasket size={20}/><span>הרשימה שלי</span><b>{list.length}</b></button></div></header><Coupon/>
  <section className="ckb-hero"><div className="ckb-hero-copy"><span className="ckb-eyebrow"><span/>מהמטבח של FullBody, באהבה</span><h1>ספר מתכוני החלבון<br/>של <span dir="ltr">FullBody</span></h1><p>15 מתכונים עשירים בחלבון – פשוטים, טעימים ובלי סוכר מיותר</p><div className="ckb-hero-stats"><span><BookOpen size={17}/>15 מתכונים</span><i/><span>עד <strong>39</strong> ג' חלבון למנה</span></div><a className="ckb-button" href="#cookbook-recipes">מה מתחשק לכם להכין?<ArrowLeft size={18}/></a></div><div className="ckb-hero-image"><img src={photo('vanilla-pancakes')} alt="פנקייק חלבון וניל עם פירות יער" width="960" height="720" {...{ fetchpriority: 'high' }}/><span className="ckb-photo-note"><ChefHat size={19}/>מעט מרכיבים. הרבה טעם.</span></div></section>
