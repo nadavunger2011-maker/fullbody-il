@@ -1,5 +1,9 @@
 # Roadmap
 
+## Impact partner reporting
+- [x] Add read-only Impact action and daily/Sub ID reporting sync, protected tables, nine passing tests, deployed function and active daily 04:15 UTC schedule; all 222 project tests passed before final test-type fixes.
+- [ ] Run the 120-day backfill and report aggregate totals after the owner adds IMPACT_ACCOUNT_SID and IMPACT_AUTH_TOKEN; both are still missing, and an unauthenticated invocation correctly returned 401.
+
 - [x] Improve only /deals for mobile Telegram joins; verify 390×844 top screenshot, sticky bar, all three CTA tracking events, FAQ and all 181 tests.
 - [x] Confirm the newly published /deals version on the live domain: HTTP 200, new headline, fully visible CTA at 390×844, noindex and loaded WebP verified.
 

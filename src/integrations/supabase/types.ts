@@ -413,6 +413,123 @@ export type Database = {
           },
         ]
       }
+      impact_actions: {
+        Row: {
+          action_id: string
+          action_tracker: string | null
+          amount: number | null
+          campaign_name: string | null
+          clearing_date: string | null
+          currency: string | null
+          event_date: string | null
+          locking_date: string | null
+          payout: number | null
+          raw: NonNullable<Json>
+          referring_type: string | null
+          referring_url: string | null
+          shared_id: string | null
+          state: string | null
+          subid1: string | null
+          subid2: string | null
+          subid3: string | null
+          synced_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          action_id: string
+          action_tracker?: string | null
+          amount?: number | null
+          campaign_name?: string | null
+          clearing_date?: string | null
+          currency?: string | null
+          event_date?: string | null
+          locking_date?: string | null
+          payout?: number | null
+          raw: NonNullable<Json>
+          referring_type?: string | null
+          referring_url?: string | null
+          shared_id?: string | null
+          state?: string | null
+          subid1?: string | null
+          subid2?: string | null
+          subid3?: string | null
+          synced_at?: string
+        }
+        Update: {
+          action_id?: string
+          action_tracker?: string | null
+          amount?: number | null
+          campaign_name?: string | null
+          clearing_date?: string | null
+          currency?: string | null
+          event_date?: string | null
+          locking_date?: string | null
+          payout?: number | null
+          raw?: NonNullable<Json>
+          referring_type?: string | null
+          referring_url?: string | null
+          shared_id?: string | null
+          state?: string | null
+          subid1?: string | null
+          subid2?: string | null
+          subid3?: string | null
+          synced_at?: string
+        }
+        Relationships: []
+      }
+      impact_clicks_daily: {
+        Row: {
+          clicks: number
+          date: string
+          subid1: string
+          synced_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          clicks?: number
+          date: string
+          subid1?: string
+          synced_at?: string
+        }
+        Update: {
+          clicks?: number
+          date?: string
+          subid1?: string
+          synced_at?: string
+        }
+        Relationships: []
+      }
+      impact_daily: {
+        Row: {
+          actions: number
+          clicks: number
+          currency: string
+          date: string
+          payout: number
+          sale_amount: number
+          synced_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actions?: number
+          clicks?: number
+          currency?: string
+          date: string
+          payout?: number
+          sale_amount?: number
+          synced_at?: string
+        }
+        Update: {
+          actions?: number
+          clicks?: number
+          currency?: string
+          date?: string
+          payout?: number
+          sale_amount?: number
+          synced_at?: string
+        }
+        Relationships: []
+      }
       instagram_publish_days: {
         Row: {
           claimed_at: string
