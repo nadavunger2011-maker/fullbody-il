@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   actionWindows,
+  impactActionParams,
+  impactErrorDetail,
   collectActions,
   parseDailyReport,
   parseImpactAction,
@@ -37,6 +39,16 @@ describe('Impact action parsing', () => {
 
 describe('Impact date windows and pagination', () => {
   const now = new Date('2026-12-13T15:00:00Z');
+  it('sends event date boundaries as whole-second timestamps', () => {
+    expect(impactActionParams({ start: '2026-08-15T15:00:00.123Z', end: '2026-09-29T15:00:00.123Z' }, 2, 1000)).toEqual({
+      ActionDateStart: '2026-08-15T15:00:00Z', ActionDateEnd: '2026-09-29T15:00:00Z', Page: '2', PageSize: '1000',
+    });
+  });
+  it('reports only safe error categories, never upstream response content', () => {
+    expect(impactErrorDetail(400, 'invalid date: private upstream data')).toBe('date parameter rejected');
+    expect(impactErrorDetail(401, 'private upstream data')).toBe('authentication rejected');
+    expect(impactErrorDetail(403, 'scope denied: private upstream data')).toBe('read permission rejected');
+  });
   it('uses one 45-day window by default scale and three for the 120-day backfill', () => {
     expect(actionWindows(45, now)).toHaveLength(1);
     const windows = actionWindows(120, now);
@@ -69,6 +81,12 @@ describe('Impact date windows and pagination', () => {
 });
 
 describe('Impact daily reports', () => {
+  it('maps the live Performance by Day column aliases', () => {
+    expect(parseDailyReport([{ date_display: '2026-11-28', Clicks: '5', Actions: '1', Sale_zzzAmount: '200.25', Action_Cost: '10.01' }])).toEqual([
+      { date: '2026-11-28', currency: '', clicks: 5, actions: 1, sale_amount: '200.25', payout: '10.01' },
+    ]);
+    expect(parseSubIdClickReport([{ date_: '2026-11-28', pubsubid1_: 'guide', Clicks: 5 }])).toEqual([{ date: '2026-11-28', subid1: 'guide', clicks: 5 }]);
+  });
   it('parses daily clicks, actions, sales and payout with normalized report columns', () => {
     expect(parseDailyReport([
       { Date: '2026-12-01', Clicks: '1,200', Actions: '8', 'Sale Amount': '900.50', Payout: '45.20', Currency: 'usd' },

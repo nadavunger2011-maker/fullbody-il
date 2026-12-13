@@ -22,6 +22,27 @@ export type ImpactActionRow = {
 
 export type ActionWindow = { start: string; end: string };
 
+export function impactActionParams(window: ActionWindow, page: number, pageSize: number) {
+  // Impact expects whole-second ISO timestamps rather than fractional seconds.
+  return {
+    ActionDateStart: window.start.replace(/\.\d{3}Z$/, 'Z'),
+    ActionDateEnd: window.end.replace(/\.\d{3}Z$/, 'Z'),
+    Page: String(page),
+    PageSize: String(pageSize),
+  };
+}
+
+export function impactErrorDetail(status: number, body: string): string {
+  if (status === 401) return 'authentication rejected';
+  if (status === 403) return /scope|permission|access/i.test(body) ? 'read permission rejected' : 'access forbidden';
+  if (status === 400) {
+    if (/date|timestamp|ISO/i.test(body)) return 'date parameter rejected';
+    if (/page/i.test(body)) return 'pagination parameter rejected';
+    return 'request parameters rejected';
+  }
+  return 'request failed';
+}
+
 const text = (value: unknown): string | null => {
   if (value === undefined || value === null || value === "") return null;
   if (typeof value !== "string" && typeof value !== "number") return null;
@@ -147,15 +168,15 @@ export function parseDailyReport(records: Record<string, unknown>[]): ImpactDail
   const rows: ImpactDailyRow[] = [];
   for (const record of records) {
     const entries = normalizedEntries(record);
-    const date = dayOnly(field(entries, ["date", "day", "eventdate", "performancedate"]));
+    const date = dayOnly(field(entries, ["sortdate", "date", "datedisplay", "day", "eventdate", "performancedate"]));
     if (!date) continue;
     rows.push({
       date,
       currency: text(field(entries, ["currency", "saleamountcurrency", "payoutcurrency"]))?.toUpperCase() ?? "",
       clicks: integer(field(entries, ["clicks", "click"])),
       actions: integer(field(entries, ["actions", "action", "conversions"])),
-      sale_amount: decimal(field(entries, ["saleamount", "sales", "amount", "revenue"])) ?? "0",
-      payout: decimal(field(entries, ["payout", "commission", "earnings"])) ?? "0",
+      sale_amount: decimal(field(entries, ["saleamount", "salezzzamount", "sales", "amount", "revenue"])) ?? "0",
+      payout: decimal(field(entries, ["payout", "commission", "earnings", "actioncost"])) ?? "0",
     });
   }
   return rows;
@@ -171,7 +192,7 @@ export function parseSubIdClickReport(records: Record<string, unknown>[]): Impac
     if (!date) continue;
     rows.push({
       date,
-      subid1: text(field(entries, ["subid1", "subid", "subaffiliateid"])) ?? "",
+      subid1: text(field(entries, ["subid1", "pubsubid1", "subid", "subaffiliateid"])) ?? "",
       clicks: integer(field(entries, ["clicks", "click"])),
     });
   }

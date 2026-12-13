@@ -2,7 +2,7 @@
 
 ## Impact partner reporting
 - [x] Add read-only Impact action and daily/Sub ID reporting sync, protected tables, nine passing tests, deployed function and active daily 04:15 UTC schedule; all 222 project tests passed before final test-type fixes.
-- [ ] Run the 120-day backfill and report aggregate totals after the owner adds IMPACT_ACCOUNT_SID and IMPACT_AUTH_TOKEN; both are still missing, and an unauthenticated invocation correctly returned 401.
+- [x] Verify Impact secrets and run the 120-day backfill: 1 unique pending action (ILS 200.25 sale / 10.01 payout), 31 daily rows and 29 clicks. Correct whole-second API dates and live report aliases. Sub ID report returns 18 undated rows, so no daily Sub ID rows are fabricated.
 
 - [x] Improve only /deals for mobile Telegram joins; verify 390×844 top screenshot, sticky bar, all three CTA tracking events, FAQ and all 181 tests.
 - [x] Confirm the newly published /deals version on the live domain: HTTP 200, new headline, fully visible CTA at 390×844, noindex and loaded WebP verified.

@@ -3,6 +3,8 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { authenticateCronRequest } from "../_shared/cron-auth.ts";
 import {
   collectActions,
+  impactActionParams,
+  impactErrorDetail,
   parseDailyReport,
   parseSubIdClickReport,
   selectPerformanceReports,
@@ -73,7 +75,7 @@ Deno.serve(async (req) => {
         await sleep(retryAfter * 1000);
         return impactGet(path, params, attempt + 1);
       }
-      throw new Error(`Impact request failed (${response.status})`);
+      throw new Error(`GET /Mediapartners/{AccountSID}/${path}: HTTP ${response.status}; ${impactErrorDetail(response.status, text)}`);
     }
     try {
       return JSON.parse(text);
@@ -89,12 +91,7 @@ Deno.serve(async (req) => {
     };
     const actions = await collectActions({
       days,
-      fetchPage: (window: ActionWindow, page: number, pageSize: number) => impactGet("Actions", {
-        ActionDateStart: window.start,
-        ActionDateEnd: window.end,
-        Page: String(page),
-        PageSize: String(pageSize),
-      }),
+      fetchPage: (window: ActionWindow, page: number, pageSize: number) => impactGet("Actions", impactActionParams(window, page, pageSize)),
       upsert: upsertActions,
       wait: () => sleep(150),
     });
@@ -110,7 +107,8 @@ Deno.serve(async (req) => {
         if (!report?.Id) return null;
         const id = String(report.Id);
         await impactGet(`Reports/${encodeURIComponent(id)}/MetaData`);
-        return impactGet(`Reports/${encodeURIComponent(id)}`, { START_DATE: start, END_DATE: end });
+        const payload = await impactGet(`Reports/${encodeURIComponent(id)}`, { START_DATE: start, END_DATE: end });
+        return payload;
       };
       const dailyPayload = await runReport(selected.daily);
       const dailyRows = dailyPayload && Array.isArray(dailyPayload.Records) ? parseDailyReport(dailyPayload.Records) : [];
@@ -119,6 +117,7 @@ Deno.serve(async (req) => {
         if (error) throw new Error("Could not save Impact daily report");
       }
       reportsResult.daily_rows = dailyRows.length;
+      reportsResult.daily_clicks = dailyRows.reduce((sum, row) => sum + row.clicks, 0);
       reportsResult.daily_status = selected.daily ? (dailyRows.length ? "synced" : "no_dated_rows") : "not_available";
 
       const subIdPayload = await runReport(selected.subId);
@@ -128,6 +127,7 @@ Deno.serve(async (req) => {
         if (error) throw new Error("Could not save Impact Sub ID clicks");
       }
       reportsResult.subid_rows = subIdRows.length;
+      reportsResult.subid_report_records = Array.isArray(subIdPayload?.Records) ? subIdPayload.Records.length : 0;
       reportsResult.subid_status = selected.subId ? (subIdRows.length ? "synced" : "no_dated_rows") : "not_available";
       reportsResult.status = "complete";
     } catch (error) {
