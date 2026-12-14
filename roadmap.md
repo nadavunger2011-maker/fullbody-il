@@ -80,3 +80,8 @@
 
 ## Sixteenth cookbook recipe
 - [ ] Add locked mug-brownie with AI photo, update all cookbook/funnel counts and dessert hero/tiles, render its approved static creative, test, publish and verify production.
+
+## Sender cookbook sync
+- [x] Add consent-only Sender subscriber sync with group membership, a non-blocking signup-flow call and success timestamps; preserve all page design and copy.
+- [x] Add protected backfill mode and ten focused tests, deploy the function, and verify authorization without running the backfill. All 236 project tests pass; browser signup fired one stubbed sync and reached thanks without errors, and its QA rows were removed.
+- [ ] Add SENDER_API_TOKEN through the secure secrets form, then run the existing-subscriber backfill only after the owner's explicit approval. Actual Sender delivery remains untested until the token is configured.

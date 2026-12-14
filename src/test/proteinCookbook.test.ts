@@ -1,8 +1,8 @@
 import { describe,it,expect,vi,beforeEach } from 'vitest';
 import { cookbookProducts,cookbookRecipes,cookbookCategories,cookbookAffiliate,scaleIngredient,shoppingProducts,ingredientLabel,sortCookbookRecipes } from '@/data/proteinCookbook';
 import { classifyOutbound } from '@/lib/outboundClicks';
-const { insert } = vi.hoisted(()=>({insert:vi.fn().mockResolvedValue({error:null})}));
-vi.mock('@/integrations/supabase/client',()=>({supabase:{from:vi.fn(()=>({insert}))}}));
+const { insert, invoke } = vi.hoisted(()=>({insert:vi.fn().mockResolvedValue({error:null}),invoke:vi.fn().mockResolvedValue({data:null,error:null})}));
+vi.mock('@/integrations/supabase/client',()=>({supabase:{from:vi.fn(()=>({insert})),functions:{invoke}}}));
 import { cookbookUnlockSchema,unlockCookbook,COOKBOOK_CONSENT, cookbookIsUnlocked, saveCookbookUnlock, COOKBOOK_UNLOCK_KEY } from '@/lib/proteinCookbook';
 describe('cookbook approved data and affiliate links',()=>{
  it('puts the three free recipes first in default order without changing the source order',()=>{
@@ -55,7 +55,7 @@ describe('cookbook approved data and affiliate links',()=>{
  });
 });
 describe('email gate consent and privacy',()=>{
- beforeEach(()=>{insert.mockClear();insert.mockResolvedValue({error:null});window.history.replaceState(null,'','/protein-recipes?utm_source=qa&utm_campaign=cookbook-qa');});
+ beforeEach(()=>{insert.mockClear();insert.mockResolvedValue({error:null});invoke.mockClear();invoke.mockResolvedValue({data:null,error:null});window.history.replaceState(null,'','/protein-recipes?utm_source=qa&utm_campaign=cookbook-qa');});
  it('validates and normalizes email, rejects invalid email and long names',()=>{
  expect(cookbookUnlockSchema.parse({email:' TEST@Example.COM ',marketing_consent:false}).email).toBe('test@example.com');
  expect(cookbookUnlockSchema.safeParse({email:'not-email',marketing_consent:false}).success).toBe(false);
@@ -66,6 +66,17 @@ describe('email gate consent and privacy',()=>{
  await unlockCookbook({email:'Person@Example.com',first_name:'שם',marketing_consent:consent});
  expect(insert.mock.calls[0][0]).toMatchObject({email:'person@example.com',marketing_consent:consent,consent_text:COOKBOOK_CONSENT,source:'protein-cookbook',utm_source:'qa',utm_campaign:'cookbook-qa'});
  expect(insert.mock.calls[1][0]).toEqual({event_type:'cookbook_unlock',page_path:'/protein-recipes',source:'protein-cookbook',utm_source:'qa',utm_medium:null,utm_campaign:'cookbook-qa',utm_content:null});
+ const subscriberId=insert.mock.calls[0][0].id;
+ expect(subscriberId).toMatch(/^[0-9a-f-]{36}$/);
+ if(consent)expect(invoke).toHaveBeenCalledWith('sender-sync',{body:{subscriber_id:subscriberId}});else expect(invoke).not.toHaveBeenCalled();
+ });
+ it('does not block signup or show an error when Sender is slow or unavailable',async()=>{
+ invoke.mockImplementationOnce(()=>new Promise(()=>{}));
+ await expect(unlockCookbook({email:'slow@example.com',marketing_consent:true})).resolves.toBeUndefined();
+ expect(invoke).toHaveBeenCalledTimes(1);
+ invoke.mockRejectedValueOnce(new Error('Sender unavailable'));
+ await expect(unlockCookbook({email:'unavailable@example.com',marketing_consent:true})).resolves.toBeUndefined();
+ expect(invoke).toHaveBeenCalledTimes(2);
  });
  it('preserves dessert landing source and all URL UTMs without analytics PII',async()=>{
  window.history.replaceState(null,'','/protein-desserts?utm_source=meta&utm_medium=paid&utm_campaign=desserts&utm_content=brownie');
@@ -82,5 +93,5 @@ describe('email gate consent and privacy',()=>{
  localStorage.removeItem(COOKBOOK_UNLOCK_KEY);window.history.replaceState(null,'','/protein-recipes?unlock=0');expect(cookbookIsUnlocked()).toBe(false);
  saveCookbookUnlock();expect(cookbookIsUnlocked()).toBe(true);
  });
- it('does not report an unlock if saving fails',async()=>{insert.mockResolvedValueOnce({error:{message:'no'}});await expect(unlockCookbook({email:'a@example.com',marketing_consent:false})).rejects.toThrow();expect(insert).toHaveBeenCalledTimes(1);});
+ it('does not report an unlock or call Sender if saving fails',async()=>{insert.mockResolvedValueOnce({error:{message:'no'}});await expect(unlockCookbook({email:'a@example.com',marketing_consent:true})).rejects.toThrow();expect(insert).toHaveBeenCalledTimes(1);expect(invoke).not.toHaveBeenCalled();});
 });

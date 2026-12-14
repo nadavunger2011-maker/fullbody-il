@@ -23,8 +23,11 @@ export async function unlockCookbook(input:z.input<typeof cookbookUnlockSchema>,
  if (!['protein-cookbook','protein-desserts'].includes(source)) throw new Error('מקור הרשמה אינו תקין');
  const data = cookbookUnlockSchema.parse(input);
  const utm = cookbookUtm();
- const {error} = await supabase.from('cookbook_subscribers').insert({email:data.email!,marketing_consent:data.marketing_consent,first_name:data.first_name||null,consent_text:COOKBOOK_CONSENT,source,...utm});
+ const subscriberId = crypto.randomUUID();
+ const {error} = await supabase.from('cookbook_subscribers').insert({id:subscriberId,email:data.email!,marketing_consent:data.marketing_consent,first_name:data.first_name||null,consent_text:COOKBOOK_CONSENT,source,...utm});
  if(error) throw new Error('לא הצלחנו לשמור את ההרשמה. נסו שוב.');
+ // Sender sync is consent-only and deliberately fire-and-forget so it never blocks or exposes errors to signup.
+ if(data.marketing_consent) void supabase.functions.invoke('sender-sync',{body:{subscriber_id:subscriberId}}).catch(()=>undefined);
  // Do not use trackEvent here: it enriches events with identified-user PII.
  await supabase.from('analytics_events').insert({event_type:'cookbook_unlock',page_path:source==='protein-desserts'?'/protein-desserts':'/protein-recipes',source,...utm});
 }

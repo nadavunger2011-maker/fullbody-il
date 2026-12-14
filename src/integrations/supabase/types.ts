@@ -294,6 +294,7 @@ export type Database = {
           first_name: string | null
           id: string
           marketing_consent: boolean
+          sender_synced_at: string | null
           source: string
           utm_campaign: string | null
           utm_content: string | null
@@ -308,6 +309,7 @@ export type Database = {
           first_name?: string | null
           id?: string
           marketing_consent?: boolean
+          sender_synced_at?: string | null
           source?: string
           utm_campaign?: string | null
           utm_content?: string | null
@@ -321,6 +323,7 @@ export type Database = {
           first_name?: string | null
           id?: string
           marketing_consent?: boolean
+          sender_synced_at?: string | null
           source?: string
           utm_campaign?: string | null
           utm_content?: string | null
