@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
     return json({ error: "A valid subscriber_id is required" }, 400);
   }
 
-  const senderToken = Deno.env.get("SENDER_API_TOKEN")?.trim();
+  const senderToken = (Deno.env.get("SENDER_API_TOKEN") ?? Deno.env.get("sender_api_token"))?.trim();
   if (!senderToken) return json({ error: "Sender API token not configured" }, 503);
 
   const service = createClient(backendUrl, serviceKey);

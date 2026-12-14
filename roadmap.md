@@ -84,4 +84,4 @@
 ## Sender cookbook sync
 - [x] Add consent-only Sender subscriber sync with group membership, a non-blocking signup-flow call and success timestamps; preserve all page design and copy.
 - [x] Add protected backfill mode and ten focused tests, deploy the function, and verify authorization without running the backfill. All 236 project tests pass; browser signup fired one stubbed sync and reached thanks without errors, and its QA rows were removed.
-- [ ] Add SENDER_API_TOKEN through the secure secrets form, then run the existing-subscriber backfill only after the owner's explicit approval. Actual Sender delivery remains untested until the token is configured.
+- [x] Run the owner-approved existing-subscriber Sender sync after token setup: 11 consented rows synced, 0 failed, 0 remaining; no authentication errors. Support the saved lowercase secret name without changing page design or copy.
