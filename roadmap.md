@@ -79,7 +79,10 @@
 - [x] Add scoped thanks, no-promo, list and recipe CTAs; all 211 tests pass. Published and verified at 390×844: each CTA records one telegram_click with its source in exit_destination; screenshots inspected and own QA events removed.
 
 ## Sixteenth cookbook recipe
-- [ ] Add locked mug-brownie with AI photo, update all cookbook/funnel counts and dessert hero/tiles, render its approved static creative, test, publish and verify production.
+- [x] Add locked mug-brownie with AI photo, update all cookbook/funnel counts and dessert hero/tiles, render its approved static creative, test, publish and verify production.
+
+## Cookbook consent checkbox
+- [x] Replace the consent copy with the approved wording, present it in a soft brand-colored rounded box with a 20px checkbox and medium weight, keep it unchecked by default, and verify at 390x844 in production.
 
 ## Sender cookbook sync
 - [x] Add consent-only Sender subscriber sync with group membership, a non-blocking signup-flow call and success timestamps; preserve all page design and copy.
