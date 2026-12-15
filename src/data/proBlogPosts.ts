@@ -1,5 +1,15 @@
 import { GUIDE_POSTS } from './guidePosts';
 
+export interface GuideVideo {
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  uploadDate: string;
+  embedUrl: string;
+  contentUrl: string;
+  duration: string;
+}
+
 export interface ProBlogPost {
   id: string;
   slug: string;
@@ -16,6 +26,7 @@ export interface ProBlogPost {
   metaDescription: string;
   noindex?: boolean;
   seoTitle?: string;
+  video?: GuideVideo;
 }
 
 export interface ProBlogCategory {

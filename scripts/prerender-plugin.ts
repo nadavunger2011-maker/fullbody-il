@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Plugin } from "vite";
 import policy from "../supabase/functions/_shared/blog-index.json";
-import { proBlogPosts, proBlogCategories } from "../src/data/proBlogPosts";
+import { proBlogPosts, proBlogCategories, type GuideVideo } from "../src/data/proBlogPosts";
 import { FEATURED_BLOG_OVERRIDES, SEO_META_OVERRIDES } from "../src/data/featuredBlogContent";
 import { TRANSPARENCY_DISCLOSURE } from "../src/lib/business";
 import homeStrengthSnapshot from "./content/home-bodyweight-training.json";
@@ -76,6 +76,7 @@ interface Post {
   category_id: string; date: string; updated_at?: string; meta_description?: string;
   faq?: { question: string; answer: string }[];
   seo_title?: string;
+  video?: GuideVideo;
 }
 
 async function fetchDbPosts(): Promise<Post[]> {
@@ -182,6 +183,9 @@ function articlePage(p: Post, indexed: boolean, related: Post[]): Page {
       mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
     });
   }
+  if (p.video) {
+    jsonLd.push({ "@context": "https://schema.org", "@type": "VideoObject", ...p.video });
+  }
   const faqHtml = faq.length && p.slug !== HOME_STRENGTH_SLUG
     ? `<section><h2>שאלות ותשובות</h2>${faq.map((f) => `<h3>${esc(f.question)}</h3><p>${proBlogPosts.some(s => s.slug === p.slug && s.id.startsWith('guide-')) ? cleanContent(f.answer) : esc(f.answer)}</p>`).join("")}</section>`
     : "";
@@ -214,7 +218,7 @@ export function prerenderPlugin(): Plugin {
       try { dbPosts = await fetchDbPosts(); } catch (e) { console.warn("[prerender] blog fetch failed:", e); }
       const staticPosts: Post[] = proBlogPosts.map((s) => {
         const override = FEATURED_BLOG_OVERRIDES[s.slug];
-        return { slug: s.slug, title: override?.title ?? s.title, excerpt: override?.excerpt ?? s.excerpt, content: override?.content ?? s.content, image: s.image, category_id: s.categoryId, date: s.date, updated_at: override?.updatedAt ?? (s as { updatedAt?: string }).updatedAt, meta_description: override?.metaDescription ?? s.metaDescription, faq: override?.faq ?? s.faq, seo_title: override?.seoTitle ?? s.seoTitle };
+        return { slug: s.slug, title: override?.title ?? s.title, excerpt: override?.excerpt ?? s.excerpt, content: override?.content ?? s.content, image: s.image, category_id: s.categoryId, date: s.date, updated_at: override?.updatedAt ?? (s as { updatedAt?: string }).updatedAt, meta_description: override?.metaDescription ?? s.metaDescription, faq: override?.faq ?? s.faq, seo_title: override?.seoTitle ?? s.seoTitle, video: s.video };
       });
       const bySlug = new Map<string, Post>();
       // Approved article snapshot guarantees this DB-only route exists even if build-time fetching fails.

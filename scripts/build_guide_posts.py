@@ -45,6 +45,38 @@ LINKS = {
     "Herbalife24": "/blog/herbalife24-guide",
 }
 
+GUIDE_VIDEOS = {
+    "best-protein-powder-iherb": {
+        "id": "LbQKk4GqpYw",
+        "schema": {
+            "name": "איזו אבקת חלבון הכי משתלמת באייהרב? השוואה של 6 אבקות",
+            "description": "צפייה בהשוואה של 6 אבקות חלבון באייהרב: מחיר, חלבון למנה ומחיר ל-100 גרם חלבון.",
+            "thumbnailUrl": "https://i.ytimg.com/vi/LbQKk4GqpYw/hqdefault.jpg",
+            "uploadDate": "2026-12-15",
+            "embedUrl": "https://www.youtube-nocookie.com/embed/LbQKk4GqpYw",
+            "contentUrl": "https://www.youtube.com/watch?v=LbQKk4GqpYw",
+            "duration": "PT2M37S",
+        },
+    },
+}
+
+
+def video_embed(slug: str) -> str:
+    video = GUIDE_VIDEOS[slug]
+    schema = video["schema"]
+    title = html.escape(schema["name"], quote=True)
+    embed_url = html.escape(schema["embedUrl"], quote=True)
+    return (
+        '<figure class="guide-video" style="margin:1.5rem 0">'
+        '<div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden">'
+        f'<iframe src="{embed_url}" title="{title}" loading="lazy" '
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+        'allowfullscreen referrerpolicy="strict-origin-when-cross-origin" '
+        'style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>'
+        '<figcaption style="margin-top:0.5rem;font-size:0.875rem">צפו בהשוואה בווידאו (2:37)</figcaption></figure>'
+    )
+
+
 # (SHOP:key) placeholders -> the owner's own Herbalife shop (not sponsored), with per-article UTM.
 SHOP_PRODUCTS = {
     "rebuild": "https://shop.fullbody.co.il/products/h24-rebuild-strength-%D7%A9%D7%95%D7%A7%D7%95%D7%9C%D7%93-1-%D7%A7%D7%92",
@@ -198,6 +230,11 @@ def convert(md: str, auto_link_iherb: bool = True, linked_faq: bool = False, slu
         if not l: i += 1; continue
         if l.startswith("### "): out.append(f"<h3>{inline(l[4:])}</h3>"); i += 1; continue
         if l.startswith("## "): out.append(f"<h2>{inline(l[3:])}</h2>"); i += 1; continue
+        if l.startswith("[[YOUTUBE:") and l.endswith("]]"):
+            video_id = l[len("[[YOUTUBE:"):-2]
+            if slug not in GUIDE_VIDEOS or video_id != GUIDE_VIDEOS[slug]["id"]:
+                raise SystemExit(f"unsupported guide video directive: {l}")
+            out.append(video_embed(slug)); i += 1; continue
         if l.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
@@ -234,11 +271,14 @@ def main():
         content, faq = convert((src / f"{m['slug']}.md").read_text(), auto_link_iherb=not explicit_only, linked_faq=explicit_only, slug=m["slug"])
         content = apply_affiliate_sections(content, m["slug"])
         words = len(re.sub(r"<[^>]+>", " ", content).split())
-        posts.append({"id": f"guide-{m['slug']}", "slug": m["slug"], "title": m["title"], "seoTitle": m["seoTitle"],
-                      "excerpt": m["excerpt"], "content": content, "image": f"/images/blog/{m['slug']}.jpg",
-                      "category": m["category"], "categoryId": m["categoryId"], "date": m.get("date", DATE), "updatedAt": m.get("updatedAt", m.get("date", DATE)),
-                      "readTime": max(3, round(words / 200)), "relatedProductHandles": [], "faq": faq,
-                      "metaDescription": m["metaDescription"]})
+        post = {"id": f"guide-{m['slug']}", "slug": m["slug"], "title": m["title"], "seoTitle": m["seoTitle"],
+                "excerpt": m["excerpt"], "content": content, "image": f"/images/blog/{m['slug']}.jpg",
+                "category": m["category"], "categoryId": m["categoryId"], "date": m.get("date", DATE), "updatedAt": m.get("updatedAt", m.get("date", DATE)),
+                "readTime": max(3, round(words / 200)), "relatedProductHandles": [], "faq": faq,
+                "metaDescription": m["metaDescription"]}
+        if m["slug"] in GUIDE_VIDEOS:
+            post["video"] = GUIDE_VIDEOS[m["slug"]]["schema"]
+        posts.append(post)
     out = Path("src/data/guidePosts.ts")
     existing = []
     if out.exists():

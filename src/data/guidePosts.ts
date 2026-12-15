@@ -311,43 +311,52 @@ export const GUIDE_POSTS: (ProBlogPost & { updatedAt: string })[] = [
   "metaDescription": "האם קריאטין מתאים לנשים, האם הוא \"מנפח\", כמה לקחת ומה המחקר אומר על כוח, אימונים וגיל. מדריך מעשי לנשים מתאמנות, כולל מתי להתייעץ עם רופא."
  },
  {
-  "id": "guide-best-protein-powder-iherb",
-  "slug": "best-protein-powder-iherb",
-  "title": "איזו אבקת חלבון לקנות ב-iHerb? השוואה לפי מחיר לגרם חלבון",
-  "seoTitle": "אבקת חלבון מומלצת: השוואת 6 אבקות באייהרב (iHerb) לפי מחיר לגרם חלבון | FullBody",
-  "excerpt": "מחיר האריזה מטעה. השווינו אבקות חלבון פופולריות ב-iHerb לפי מה שבאמת חשוב: כמה עולים 100 גרם חלבון, איך הן נבדקות ולמי כל אחת מתאימה.",
-  "content": "<h2>איך השווינו</h2>\n<p>אם עוד לא החלטתם איזה סוג חלבון מתאים לכם, התחילו במדריך <a href=\"/blog/protein-powder-types-guide\">איזו אבקת חלבון לבחור</a>. כאן אנחנו משווים מוצרים ספציפיים מ-iHerb (באתר אייהרב, iHerb), לפי ארבעה דברים:</p>\n<ul><li><strong>מחיר ל-100 גרם חלבון</strong> – לא מחיר לאריזה ולא מחיר לסקופ. כך משווים בין אבקות עם גודל מנה שונה.</li><li><strong>אחוז החלבון במנה</strong> – כמה מהאבקה הוא חלבון בפועל.</li><li><strong>בדיקות צד שלישי</strong> – כמו Informed Choice או iTested.</li><li><strong>טעם וממתיקים</strong> – לפי מה שמתאים לכם.</li></ul>\n<h2>טבלת השוואה</h2>\n<p>המחירים מהאתר הישראלי של iHerb, נובמבר 2026, לפני משלוח וקופונים. הם משתנים, ולכן כדאי לבדוק לפני רכישה.</p>\n<div class=\"not-prose overflow-x-auto\"><table><thead><tr><th>מוצר</th><th>סוג</th><th>מחיר</th><th>חלבון למנה</th><th>מחיר ל-100 ג' חלבון</th><th>בדיקות</th></tr></thead><tbody><tr><td>California Gold Nutrition איזולט, ללא טעם</td><td>איזולט</td><td>כ-326 ₪</td><td>27 ג'</td><td>כ-16.6 ₪</td><td>iTested</td></tr><tr><td>NOW Foods חלבון אפונה</td><td>צמחי</td><td>כ-124 ₪</td><td>24 ג'</td><td>כ-19.2 ₪</td><td>GMP</td></tr><tr><td>Vega Sport, שוקולד</td><td>צמחי (אפונה, דלעת, חמנייה)</td><td>כ-194 ₪</td><td>30 ג'</td><td>כ-34 ₪</td><td>NSF Certified for Sport</td></tr><tr><td>California Gold Nutrition איזולט, וניל</td><td>איזולט</td><td>כ-329 ₪</td><td>27 ג'</td><td>כ-20.3 ₪</td><td>iTested</td></tr><tr><td>Optimum Nutrition Gold Standard Whey</td><td>מי גבינה משולב</td><td>כ-425 ₪</td><td>24 ג'</td><td>כ-23.9 ₪</td><td>Informed Choice</td></tr><tr><td>Optimum Nutrition Gold Standard קזאין</td><td>קזאין</td><td>כ-254 ₪</td><td>24 ג'</td><td>כ-42.4 ₪</td><td>Informed Choice</td></tr></tbody></table></div>\n<h2>המוצרים – אחד אחד</h2>\n<h3>California Gold Nutrition איזולט, ללא טעם – הכי משתלם לגרם חלבון</h3>\n<p><a href=\"https://iherb.pxf.io/c/3215306/1665867/19332?subId1=best-protein-powder-iherb&amp;u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fcalifornia-gold-nutrition-sport-whey-protein-isolate-unflavored-5-lb-2-27-kg%2F76479\" target=\"_blank\" rel=\"sponsored nofollow noopener\">California Gold Nutrition, Sport, חלבון מי גבינה איזולט, ללא טעם</a> – 27 גרם חלבון במנה של 31 גרם, כמעט בלי לקטוז, עם בדיקת צד שלישי. בזמן הכתיבה הוא היה הזול ביותר לגרם חלבון בהשוואה, אבל מדי פעם הוא חסר במלאי. ללא טעם – אידיאלי לשייקים, לדייסה ולאפייה.<br /><strong>מתאים ל:</strong> מי שרוצה את המחיר הכי טוב ולא צריך טעם מוכן.</p>\n<h3>California Gold Nutrition איזולט, וניל – אותו חלבון עם טעם</h3>\n<p><a href=\"https://iherb.pxf.io/c/3215306/1665867/19332?subId1=best-protein-powder-iherb&amp;u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fcalifornia-gold-nutrition-whey-protein-isolate-very-vanilla-5-lb-2-27-kg%2F82707\" target=\"_blank\" rel=\"sponsored nofollow noopener\">California Gold Nutrition, חלבון מי גבינה איזולט, וניל</a> – 27 גרם חלבון במנה, ממותק בסוכר קנים אורגני ובסטיביה, בלי ממתיקים מלאכותיים. מעט יקר יותר לגרם חלבון מהגרסה ללא טעם, ונמכר בהיקפים גדולים.<br /><strong>מתאים ל:</strong> מי שרוצה איזולט טעים לשתייה במים, ומעדיף להימנע מסוכרלוז.</p>\n<h3>NOW Foods חלבון אפונה – האפשרות הצמחית</h3>\n<p><a href=\"https://iherb.pxf.io/c/3215306/1665867/19332?subId1=best-protein-powder-iherb&amp;u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fnow-foods-sports-pea-protein-pure-unflavored-2-lbs-907-g%2F9858\" target=\"_blank\" rel=\"sponsored nofollow noopener\">NOW Foods, Sports, חלבון אפונה, ללא טעם</a> – 24 גרם חלבון במנה, טבעוני ובלי מוצרי חלב. מחיר טוב לגרם חלבון. הטעם והמרקם אדמתיים יותר, ולכן הוא עובד הכי טוב בשייק עם פרי. הסבר על ההבדלים בין צמחי למי גבינה תמצאו במאמר <a href=\"/blog/whey-vs-plant-protein\">חלבון צמחי מול מי גבינה</a>.<br /><strong>מתאים ל:</strong> טבעונים, אלרגיים לחלב ורגישים ללקטוז.</p>\n<h3>Vega Sport – צמחי עם תו לספורטאים</h3>\n<p><a href=\"https://iherb.pxf.io/zzKoZM\" target=\"_blank\" rel=\"sponsored nofollow noopener\">Vega Sport, חלבון צמחי, שוקולד</a> – 30 גרם חלבון במנה מתערובת של אפונה, זרעי דלעת וחמנייה, עם תו NSF Certified for Sport. הוא יקר בהרבה לגרם חלבון מחלבון האפונה של NOW, אבל טעים יותר ומתאים לספורטאים שצריכים תו בדיקה.<br /><strong>מתאים ל:</strong> טבעונים שמתאמנים ברמה תחרותית, או מי שהטעם חשוב לו.</p>\n<h3>Optimum Nutrition Gold Standard Whey – הקלאסיקה</h3>\n<p><a href=\"https://iherb.pxf.io/c/3215306/1665867/19332?subId1=best-protein-powder-iherb&amp;u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Foptimum-nutrition-gold-standard-100-whey-protein-double-rich-chocolate-5-05-lb-2-29-kg%2F27509\" target=\"_blank\" rel=\"sponsored nofollow noopener\">Optimum Nutrition, Gold Standard 100% Whey</a> – תערובת של איזולט, קונסנטרייט והידרוליזט, 24 גרם חלבון במנה, עם תו Informed Choice ועשרות אלפי ביקורות. אחת האבקות הנמכרות בעולם, בעיקר בזכות הטעם והמסיסות. בהשוואה הזו הוא לא הזול ביותר.<br /><strong>מתאים ל:</strong> מי שחשוב לו טעם מוכח ומותג ותיק, וספורטאים שצריכים תו בדיקה לחומרים אסורים.</p>\n<h3>Optimum Nutrition Gold Standard קזאין – לפני שינה</h3>\n<p><a href=\"https://iherb.pxf.io/c/3215306/1665867/19332?subId1=best-protein-powder-iherb&amp;u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Foptimum-nutrition-gold-standard-100-casein-chocolate-supreme-1-87-lb-850-g%2F27527\" target=\"_blank\" rel=\"sponsored nofollow noopener\">Optimum Nutrition, Gold Standard 100% Casein</a> – חלבון שנספג לאט, עם תו Informed Choice. הוא היקר בהשוואה לגרם חלבון, ולכן הוא כלי ספציפי ולא אבקה יומיומית. פירטנו מתי זה שווה במאמר <a href=\"/blog/casein-protein-before-sleep\">חלבון לפני שינה</a>.<br /><strong>מתאים ל:</strong> מי שמתקשה להגיע ליעד החלבון ורוצה מנה לפני השינה.</p>\n<h2>אז מה לקנות?</h2>\n<ul><li><strong>הכי משתלם:</strong> California Gold Nutrition איזולט ללא טעם – כשהוא במלאי.</li><li><strong>רוצים טעם בלי ממתיקים מלאכותיים:</strong> California Gold Nutrition איזולט וניל.</li><li><strong>טבעונים או אלרגיים לחלב:</strong> NOW Foods חלבון אפונה.</li><li><strong>ספורטאים שעוברים בדיקות:</strong> Optimum Nutrition, עם תו Informed Choice.</li></ul>\n<h2>איך לחשב מחיר ל-100 גרם חלבון בעצמכם</h2>\n<p><strong>מחיר האריזה ÷ (מספר המנות × גרם חלבון במנה) × 100.</strong><br />לדוגמה: אריזה ב-330 ₪ עם 60 מנות של 27 גרם חלבון: 60 × 27 = 1,620 גרם חלבון. 330 ÷ 1,620 × 100 = כ-20.4 ₪ ל-100 גרם חלבון.</p>",
-  "image": "/images/blog/best-protein-powder-iherb.jpg",
-  "category": "תזונה בריאה",
-  "categoryId": "nutrition",
-  "date": "2026-11-06",
-  "updatedAt": "2026-11-13",
-  "readTime": 3,
-  "relatedProductHandles": [],
-  "faq": [
-   {
-    "question": "איזו אבקת חלבון הכי טובה?",
-    "answer": "אין אחת שמתאימה לכולם. לרוב האנשים, איזולט או מי גבינה משולב במחיר טוב לגרם חלבון יעשו את העבודה. טבעונים – חלבון צמחי."
-   },
-   {
-    "question": "למה לא להשוות מחיר לסקופ?",
-    "answer": "כי גודל הסקופ וכמות החלבון בו שונים בין מוצרים. רק מחיר לגרם חלבון משווה תפוחים לתפוחים."
-   },
-   {
-    "question": "כמה אבקת חלבון צריך ביום?",
-    "answer": "תלוי כמה חלבון חסר לכם אחרי האוכל. לרוב 1–2 מנות ביום מספיקות. חשבו את היעד שלכם ב<a href=\"/protein-calculator\">מחשבון החלבון היומי</a>."
-   },
-   {
-    "question": "אבקה ללא טעם – אפשר לשתות אותה?",
-    "answer": "אפשר, אבל היא לא טעימה במים. היא מצוינת בשייק עם פרי, בדייסה, ביוגורט ובאפייה. רעיונות ב<a href=\"/blog/protein-shake-recipes\">מתכוני שייקים עם חלבון</a>."
-   },
-   {
-    "question": "מה זה Informed Choice ו-iTested?",
-    "answer": "תוכניות בדיקה של גוף חיצוני, שבודקות את המוצר לחומרים אסורים או את התאמתו לתווית. הן מוסיפות ביטחון, במיוחד לספורטאים."
-   }
-  ],
-  "metaDescription": "איזו אבקת חלבון מומלצת לקנות? השוואה לפי מחיר לגרם חלבון: מי גבינה, איזולייט, צמחית וקזאין באייהרב – כולל למי מתאימה כל אחת."
- },
+ "id": "guide-best-protein-powder-iherb",
+ "slug": "best-protein-powder-iherb",
+ "title": "איזו אבקת חלבון לקנות ב-iHerb? השוואה לפי מחיר לגרם חלבון",
+ "seoTitle": "אבקת חלבון מומלצת: השוואת 6 אבקות באייהרב (iHerb) לפי מחיר לגרם חלבון | FullBody",
+ "excerpt": "מחיר האריזה מטעה. השווינו אבקות חלבון פופולריות ב-iHerb לפי מה שבאמת חשוב: כמה עולים 100 גרם חלבון, איך הן נבדקות ולמי כל אחת מתאימה.",
+ "content": "<h2>איך השווינו</h2>\n<p>אם עוד לא החלטתם איזה סוג חלבון מתאים לכם, התחילו במדריך <a href=\"/blog/protein-powder-types-guide\">איזו אבקת חלבון לבחור</a>. כאן אנחנו משווים מוצרים ספציפיים מ-iHerb (באתר אייהרב, iHerb), לפי ארבעה דברים:</p>\n<ul><li><strong>מחיר ל-100 גרם חלבון</strong> – לא מחיר לאריזה ולא מחיר לסקופ. כך משווים בין אבקות עם גודל מנה שונה.</li><li><strong>אחוז החלבון במנה</strong> – כמה מהאבקה הוא חלבון בפועל.</li><li><strong>בדיקות צד שלישי</strong> – כמו Informed Choice או iTested.</li><li><strong>טעם וממתיקים</strong> – לפי מה שמתאים לכם.</li></ul>\n<h2>טבלת השוואה</h2>\n<p>המחירים מהאתר הישראלי של iHerb, נובמבר 2026, לפני משלוח וקופונים. הם משתנים, ולכן כדאי לבדוק לפני רכישה.</p>\n<figure class=\"guide-video\" style=\"margin:1.5rem 0\"><div style=\"position:relative;width:100%;aspect-ratio:16/9;overflow:hidden\"><iframe src=\"https://www.youtube-nocookie.com/embed/LbQKk4GqpYw\" title=\"איזו אבקת חלבון הכי משתלמת באייהרב? השוואה של 6 אבקות\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\" style=\"position:absolute;inset:0;width:100%;height:100%;border:0\"></iframe></div><figcaption style=\"margin-top:0.5rem;font-size:0.875rem\">צפו בהשוואה בווידאו (2:37)</figcaption></figure>\n<div class=\"not-prose overflow-x-auto\"><table><thead><tr><th>מוצר</th><th>סוג</th><th>מחיר</th><th>חלבון למנה</th><th>מחיר ל-100 ג' חלבון</th><th>בדיקות</th></tr></thead><tbody><tr><td>California Gold Nutrition איזולט, ללא טעם</td><td>איזולט</td><td>כ-326 ₪</td><td>27 ג'</td><td>כ-16.6 ₪</td><td>iTested</td></tr><tr><td>NOW Foods חלבון אפונה</td><td>צמחי</td><td>כ-124 ₪</td><td>24 ג'</td><td>כ-19.2 ₪</td><td>GMP</td></tr><tr><td>Vega Sport, שוקולד</td><td>צמחי (אפונה, דלעת, חמנייה)</td><td>כ-194 ₪</td><td>30 ג'</td><td>כ-34 ₪</td><td>NSF Certified for Sport</td></tr><tr><td>California Gold Nutrition איזולט, וניל</td><td>איזולט</td><td>כ-329 ₪</td><td>27 ג'</td><td>כ-20.3 ₪</td><td>iTested</td></tr><tr><td>Optimum Nutrition Gold Standard Whey</td><td>מי גבינה משולב</td><td>כ-425 ₪</td><td>24 ג'</td><td>כ-23.9 ₪</td><td>Informed Choice</td></tr><tr><td>Optimum Nutrition Gold Standard קזאין</td><td>קזאין</td><td>כ-254 ₪</td><td>24 ג'</td><td>כ-42.4 ₪</td><td>Informed Choice</td></tr></tbody></table></div>\n<h2>המוצרים – אחד אחד</h2>\n<h3>California Gold Nutrition איזולט, ללא טעם – הכי משתלם לגרם חלבון</h3>\n<p><a href=\"https://iherb.pxf.io/c/3215306/1665867/19332?subId1=best-protein-powder-iherb&amp;u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fcalifornia-gold-nutrition-sport-whey-protein-isolate-unflavored-5-lb-2-27-kg%2F76479\" target=\"_blank\" rel=\"sponsored nofollow noopener\">California Gold Nutrition, Sport, חלבון מי גבינה איזולט, ללא טעם</a> – 27 גרם חלבון במנה של 31 גרם, כמעט בלי לקטוז, עם בדיקת צד שלישי. בזמן הכתיבה הוא היה הזול ביותר לגרם חלבון בהשוואה, אבל מדי פעם הוא חסר במלאי. ללא טעם – אידיאלי לשייקים, לדייסה ולאפייה.<br /><strong>מתאים ל:</strong> מי שרוצה את המחיר הכי טוב ולא צריך טעם מוכן.</p>\n<h3>California Gold Nutrition איזולט, וניל – אותו חלבון עם טעם</h3>\n<p><a href=\"https://iherb.pxf.io/c/3215306/1665867/19332?subId1=best-protein-powder-iherb&amp;u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fcalifornia-gold-nutrition-whey-protein-isolate-very-vanilla-5-lb-2-27-kg%2F82707\" target=\"_blank\" rel=\"sponsored nofollow noopener\">California Gold Nutrition, חלבון מי גבינה איזולט, וניל</a> – 27 גרם חלבון במנה, ממותק בסוכר קנים אורגני ובסטיביה, בלי ממתיקים מלאכותיים. מעט יקר יותר לגרם חלבון מהגרסה ללא טעם, ונמכר בהיקפים גדולים.<br /><strong>מתאים ל:</strong> מי שרוצה איזולט טעים לשתייה במים, ומעדיף להימנע מסוכרלוז.</p>\n<h3>NOW Foods חלבון אפונה – האפשרות הצמחית</h3>\n<p><a href=\"https://iherb.pxf.io/c/3215306/1665867/19332?subId1=best-protein-powder-iherb&amp;u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Fnow-foods-sports-pea-protein-pure-unflavored-2-lbs-907-g%2F9858\" target=\"_blank\" rel=\"sponsored nofollow noopener\">NOW Foods, Sports, חלבון אפונה, ללא טעם</a> – 24 גרם חלבון במנה, טבעוני ובלי מוצרי חלב. מחיר טוב לגרם חלבון. הטעם והמרקם אדמתיים יותר, ולכן הוא עובד הכי טוב בשייק עם פרי. הסבר על ההבדלים בין צמחי למי גבינה תמצאו במאמר <a href=\"/blog/whey-vs-plant-protein\">חלבון צמחי מול מי גבינה</a>.<br /><strong>מתאים ל:</strong> טבעונים, אלרגיים לחלב ורגישים ללקטוז.</p>\n<h3>Vega Sport – צמחי עם תו לספורטאים</h3>\n<p><a href=\"https://iherb.pxf.io/zzKoZM\" target=\"_blank\" rel=\"sponsored nofollow noopener\">Vega Sport, חלבון צמחי, שוקולד</a> – 30 גרם חלבון במנה מתערובת של אפונה, זרעי דלעת וחמנייה, עם תו NSF Certified for Sport. הוא יקר בהרבה לגרם חלבון מחלבון האפונה של NOW, אבל טעים יותר ומתאים לספורטאים שצריכים תו בדיקה.<br /><strong>מתאים ל:</strong> טבעונים שמתאמנים ברמה תחרותית, או מי שהטעם חשוב לו.</p>\n<h3>Optimum Nutrition Gold Standard Whey – הקלאסיקה</h3>\n<p><a href=\"https://iherb.pxf.io/c/3215306/1665867/19332?subId1=best-protein-powder-iherb&amp;u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Foptimum-nutrition-gold-standard-100-whey-protein-double-rich-chocolate-5-05-lb-2-29-kg%2F27509\" target=\"_blank\" rel=\"sponsored nofollow noopener\">Optimum Nutrition, Gold Standard 100% Whey</a> – תערובת של איזולט, קונסנטרייט והידרוליזט, 24 גרם חלבון במנה, עם תו Informed Choice ועשרות אלפי ביקורות. אחת האבקות הנמכרות בעולם, בעיקר בזכות הטעם והמסיסות. בהשוואה הזו הוא לא הזול ביותר.<br /><strong>מתאים ל:</strong> מי שחשוב לו טעם מוכח ומותג ותיק, וספורטאים שצריכים תו בדיקה לחומרים אסורים.</p>\n<h3>Optimum Nutrition Gold Standard קזאין – לפני שינה</h3>\n<p><a href=\"https://iherb.pxf.io/c/3215306/1665867/19332?subId1=best-protein-powder-iherb&amp;u=https%3A%2F%2Fwww.iherb.com%2Fpr%2Foptimum-nutrition-gold-standard-100-casein-chocolate-supreme-1-87-lb-850-g%2F27527\" target=\"_blank\" rel=\"sponsored nofollow noopener\">Optimum Nutrition, Gold Standard 100% Casein</a> – חלבון שנספג לאט, עם תו Informed Choice. הוא היקר בהשוואה לגרם חלבון, ולכן הוא כלי ספציפי ולא אבקה יומיומית. פירטנו מתי זה שווה במאמר <a href=\"/blog/casein-protein-before-sleep\">חלבון לפני שינה</a>.<br /><strong>מתאים ל:</strong> מי שמתקשה להגיע ליעד החלבון ורוצה מנה לפני השינה.</p>\n<h2>אז מה לקנות?</h2>\n<ul><li><strong>הכי משתלם:</strong> California Gold Nutrition איזולט ללא טעם – כשהוא במלאי.</li><li><strong>רוצים טעם בלי ממתיקים מלאכותיים:</strong> California Gold Nutrition איזולט וניל.</li><li><strong>טבעונים או אלרגיים לחלב:</strong> NOW Foods חלבון אפונה.</li><li><strong>ספורטאים שעוברים בדיקות:</strong> Optimum Nutrition, עם תו Informed Choice.</li></ul>\n<h2>איך לחשב מחיר ל-100 גרם חלבון בעצמכם</h2>\n<p><strong>מחיר האריזה ÷ (מספר המנות × גרם חלבון במנה) × 100.</strong><br />לדוגמה: אריזה ב-330 ₪ עם 60 מנות של 27 גרם חלבון: 60 × 27 = 1,620 גרם חלבון. 330 ÷ 1,620 × 100 = כ-20.4 ₪ ל-100 גרם חלבון.</p>",
+ "image": "/images/blog/best-protein-powder-iherb.jpg",
+ "category": "תזונה בריאה",
+ "categoryId": "nutrition",
+ "date": "2026-11-06",
+ "updatedAt": "2026-11-13",
+ "readTime": 3,
+ "relatedProductHandles": [],
+ "faq": [
+  {
+   "question": "איזו אבקת חלבון הכי טובה?",
+   "answer": "אין אחת שמתאימה לכולם. לרוב האנשים, איזולט או מי גבינה משולב במחיר טוב לגרם חלבון יעשו את העבודה. טבעונים – חלבון צמחי."
+  },
+  {
+   "question": "למה לא להשוות מחיר לסקופ?",
+   "answer": "כי גודל הסקופ וכמות החלבון בו שונים בין מוצרים. רק מחיר לגרם חלבון משווה תפוחים לתפוחים."
+  },
+  {
+   "question": "כמה אבקת חלבון צריך ביום?",
+   "answer": "תלוי כמה חלבון חסר לכם אחרי האוכל. לרוב 1–2 מנות ביום מספיקות. חשבו את היעד שלכם ב<a href=\"/protein-calculator\">מחשבון החלבון היומי</a>."
+  },
+  {
+   "question": "אבקה ללא טעם – אפשר לשתות אותה?",
+   "answer": "אפשר, אבל היא לא טעימה במים. היא מצוינת בשייק עם פרי, בדייסה, ביוגורט ובאפייה. רעיונות ב<a href=\"/blog/protein-shake-recipes\">מתכוני שייקים עם חלבון</a>."
+  },
+  {
+   "question": "מה זה Informed Choice ו-iTested?",
+   "answer": "תוכניות בדיקה של גוף חיצוני, שבודקות את המוצר לחומרים אסורים או את התאמתו לתווית. הן מוסיפות ביטחון, במיוחד לספורטאים."
+  }
+ ],
+ "metaDescription": "איזו אבקת חלבון מומלצת לקנות? השוואה לפי מחיר לגרם חלבון: מי גבינה, איזולייט, צמחית וקזאין באייהרב – כולל למי מתאימה כל אחת.",
+ "video": {
+  "name": "איזו אבקת חלבון הכי משתלמת באייהרב? השוואה של 6 אבקות",
+  "description": "צפייה בהשוואה של 6 אבקות חלבון באייהרב: מחיר, חלבון למנה ומחיר ל-100 גרם חלבון.",
+  "thumbnailUrl": "https://i.ytimg.com/vi/LbQKk4GqpYw/hqdefault.jpg",
+  "uploadDate": "2026-12-15",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/LbQKk4GqpYw",
+  "contentUrl": "https://www.youtube.com/watch?v=LbQKk4GqpYw",
+  "duration": "PT2M37S"
+ }
+},
  {
   "id": "guide-casein-protein-before-sleep",
   "slug": "casein-protein-before-sleep",

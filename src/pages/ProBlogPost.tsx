@@ -120,6 +120,12 @@ function ProBlogPostInner() {
     ],
   };
 
+  const videoSchema = post.video ? {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    ...post.video,
+  } : null;
+
   return (
     <div dir="rtl" className="font-sans text-foreground bg-background min-h-screen">
       <Helmet>
@@ -141,6 +147,7 @@ function ProBlogPostInner() {
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
         {post.faq.length > 0 && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        {videoSchema && <script type="application/ld+json">{JSON.stringify(videoSchema)}</script>}
       </Helmet>
 
       <ContentHeader />
