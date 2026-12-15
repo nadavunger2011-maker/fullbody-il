@@ -90,4 +90,4 @@
 - [x] Run the owner-approved existing-subscriber Sender sync after token setup: 11 consented rows synced, 0 failed, 0 remaining; no authentication errors. Support the saved lowercase secret name without changing page design or copy.
 
 ## Protein comparison guide video
-- [ ] Embed LbQKk4GqpYw only in best-protein-powder-iherb, retain the approved Markdown/generator source and VideoObject in prerender, run tests, publish and verify production.
+- [x] Embed LbQKk4GqpYw only in best-protein-powder-iherb, retain the approved Markdown/generator source and VideoObject in prerender; all 240 tests passed. Published and verified live at 390×844: lazy 16:9 iframe before the unchanged six-row table, caption, VideoObject, five FAQs, six affiliate links and original dates.
