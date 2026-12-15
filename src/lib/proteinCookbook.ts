@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
-export const COOKBOOK_CONSENT = 'אשמח לקבל במייל מתכונים חדשים וקודי הנחה (אפשר להסיר בכל רגע)';
+export const COOKBOOK_CONSENT = 'כן! שלחו לי למייל עוד מתכוני חלבון, טיפים ודילים על מוצרים (דיוור שיווקי – אפשר להסיר בקליק)';
 export const cookbookUnlockSchema = z.object({
  email:z.string().trim().email('כתובת המייל אינה תקינה').max(254).transform(v=>v.toLowerCase()),
  first_name:z.string().trim().max(80,'השם ארוך מדי').optional().default(''),
