@@ -29,7 +29,7 @@ New Instagram batches keep their slide specifications and captions together in r
 
 - /deals keeps its Telegram CTA and scroll-triggered mobile bar local to DealsLanding; all CTA instances call the shared trackLead helper, and responsive WebP pointers keep image payload small without changing other landings.
 - The protein cookbook is isolated in ProteinCookbook and proteinCookbook helpers/data with scoped HSL styling; use query parameters for filter/detail state and local storage only for the explicitly local favorites, list and unlock state.
-- Cookbook subscriber inserts use database validation and serialized duplicate suppression, never expose reads or change an existing subscriber's consent on resubmission; cookbook_unlock inserts analytics directly without identified-user enrichment to keep PII out. Trigger stores COOKBOOK_CONSENT verbatim (tested); reword via migration.
+- Cookbook subscriber inserts use database validation and serialized duplicate suppression, never expose reads or change an existing subscriber's consent on resubmission; cookbook_unlock inserts analytics directly without identified-user enrichment to keep PII out. Trigger stores COOKBOOK_CONSENT verbatim (tested).
 - Cookbook product destinations and recipe quantities come from proteinCookbook.ts; all affiliate links use its allowlisted helper and rely on the global outbound classifier, avoiding double tracking.
 - Prerender /protein-recipes with noindex but do not add discovery links or sitemap entries until approved; keep unrelated route output unchanged.
 - Cookbook default sorting uses the immutable free flag, not unlock state; explicit protein sorting overrides it so unlocking never rearranges the list.
