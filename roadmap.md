@@ -91,3 +91,6 @@
 
 ## Protein comparison guide video
 - [x] Embed LbQKk4GqpYw only in best-protein-powder-iherb, retain the approved Markdown/generator source and VideoObject in prerender; all 240 tests passed. Published and verified live at 390×844: lazy 16:9 iframe before the unchanged six-row table, caption, VideoObject, five FAQs, six affiliate links and original dates.
+
+## Cookbook consent records and mobile clearance
+- [x] Store the current displayed COOKBOOK_CONSENT in the validation trigger; all 241 tests and typecheck pass. Published production at 390×844 verified: both dessert signup buttons and cookbook gate unobstructed by notice/badge; real unchecked-consent signup saved exact text, unlocked book and did not sync to Sender. Single QA subscriber removed and zero remaining confirmed.
