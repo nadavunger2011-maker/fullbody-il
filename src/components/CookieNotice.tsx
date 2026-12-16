@@ -4,7 +4,9 @@ import { Link } from "react-router-dom";
 
 const STORAGE_KEY = "fullbody_cookies_ack";
 
-export default function CookieNotice() {
+// `compact` (cookbook funnel pages): on phones a one-line strip at the very bottom plus an in-flow spacer,
+// so the notice never sits on top of the signup button or the end of the page. Consent logic is unchanged.
+export default function CookieNotice({ compact = false }: { compact?: boolean }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -20,10 +22,16 @@ export default function CookieNotice() {
 
   if (!visible) return null;
 
+  const position = compact
+    ? "bottom-1 left-2 right-2 py-1.5 sm:bottom-4 sm:left-auto sm:right-4 sm:py-2 sm:max-w-[300px]"
+    : "bottom-4 right-4 py-2 max-w-[300px]";
+
   return (
+    <>
+    {compact && <div aria-hidden="true" className="h-12 sm:hidden" />}
     <div
       dir="rtl"
-      className="fixed bottom-4 right-4 z-40 bg-background/95 backdrop-blur border border-border rounded-lg shadow-[0_4px_16px_rgba(0,0,0,0.1)] px-3 py-2 max-w-[300px] flex items-center gap-2 animate-in slide-in-from-right-4 fade-in duration-300"
+      className={`fixed ${position} z-40 bg-background/95 backdrop-blur border border-border rounded-lg shadow-[0_4px_16px_rgba(0,0,0,0.1)] px-3 flex items-center gap-2 animate-in slide-in-from-right-4 fade-in duration-300`}
     >
       <p className="text-[11px] text-muted-foreground leading-snug flex-1">
         האתר משתמש בקוקיז לשיפור החוויה.{" "}
@@ -45,5 +53,6 @@ export default function CookieNotice() {
         <X className="w-3.5 h-3.5" />
       </button>
     </div>
+    </>
   );
 }

@@ -210,7 +210,7 @@ function AppContent() {
       <Suspense fallback={null}>
         {!isCookbook && !isLanding && !isCalculator && !isRecipes && !isProtocol && !isChocolateCake && !isSweets && !hasHerbalifeCta(location.pathname.replace(/^\/blog\//, '').replace(/\/$/, '')) && <WhatsAppButton />}
         {!isCookbook && !isLanding && <TelegramCouponPopup />}
-        <CookieNotice />
+        <CookieNotice compact={isCookbook} />
       </Suspense>
     </>
   );

@@ -120,6 +120,13 @@
       "when": 1797251605871,
       "tag": "0016_add_sender_cookbook_sync_timestamp",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797407741936,
+      "tag": "0017_cookbook_consent_text_current",
+      "breakpoints": true
     }
   ]
 }
