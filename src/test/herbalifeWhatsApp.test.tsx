@@ -5,8 +5,8 @@ import { HerbalifeFloatingWhatsApp } from '@/components/HerbalifeWhatsAppCta';
 
 afterEach(() => { cleanup(); sessionStorage.clear(); });
 describe('Herbalife personal contact', () => {
-  it('is restricted to the six approved posts', () => {
-    expect(HERBALIFE_CTA_SLUGS).toEqual(['herbalife24-guide', 'herbalife-protein-powder', 'herbalife-breakfast-routine', 'formula1-meal-replacement-guide', 'meal-replacement-shakes-guide', 'aloe-vera-benefits-digestion']);
+  it('is restricted to the approved Herbalife posts', () => {
+    expect(HERBALIFE_CTA_SLUGS).toEqual(['herbalife24-guide', 'herbalife-protein-powder', 'herbalife-breakfast-routine', 'herbalife-price-flavors', 'formula1-meal-replacement-guide', 'meal-replacement-shakes-guide', 'aloe-vera-benefits-digestion']);
     expect(hasHerbalifeCta('creatine-guide')).toBe(false);
     expect(herbalifeWhatsAppCtaHtml('creatine-guide', 'קריאטין')).toBe('');
   });

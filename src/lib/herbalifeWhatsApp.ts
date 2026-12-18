@@ -1,6 +1,6 @@
 import { BUSINESS, HERBALIFE_CONTACT_INTRO } from './business';
 
-export const HERBALIFE_DOUBLE_CTA_SLUGS = ['herbalife24-guide', 'herbalife-protein-powder', 'herbalife-breakfast-routine'];
+export const HERBALIFE_DOUBLE_CTA_SLUGS = ['herbalife24-guide', 'herbalife-protein-powder', 'herbalife-breakfast-routine', 'herbalife-price-flavors'];
 export const HERBALIFE_CTA_SLUGS = [...HERBALIFE_DOUBLE_CTA_SLUGS, 'formula1-meal-replacement-guide', 'meal-replacement-shakes-guide', 'aloe-vera-benefits-digestion'];
 export const HERBALIFE_CTA_HEADING = 'רוצים התאמה אישית? דברו איתי';
 export const hasHerbalifeCta = (slug: string) => HERBALIFE_CTA_SLUGS.includes(slug);

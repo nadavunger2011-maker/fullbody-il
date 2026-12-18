@@ -11,7 +11,7 @@ EXPLICIT_AFFILIATE_ONLY = {"creatine-side-effects", "best-creatine-iherb", "crea
                            "magnesium-types-guide", "best-magnesium-iherb", "magnesium-oxide", "magnesium-for-sleep",
                            "protein-bars-guide", "pre-workout-guide", "multivitamin-for-athletes",
                            "bcaa-guide", "fat-burner-guide", "omega-3-for-athletes", "magnesium-bisglycinate",
-                           "herbalife24-guide", "herbalife-protein-powder", "herbalife-breakfast-routine"}
+                           "herbalife24-guide", "herbalife-protein-powder", "herbalife-breakfast-routine", "herbalife-price-flavors"}
 LINKS = {
     "מחשבון החלבון היומי": "/protein-calculator",
     "מתכוני שייקים עם חלבון": "/blog/protein-shake-recipes",
@@ -43,6 +43,7 @@ LINKS = {
     "שגרת בוקר עם פורמולה 1": "/blog/herbalife-breakfast-routine",
     "אבקת חלבון הרבלייף": "/blog/herbalife-protein-powder",
     "Herbalife24": "/blog/herbalife24-guide",
+    "כמה עולה שייק פורמולה 1": "/blog/herbalife-shake-cost",
 }
 
 GUIDE_VIDEOS = {
@@ -272,7 +273,7 @@ def main():
         content = apply_affiliate_sections(content, m["slug"])
         words = len(re.sub(r"<[^>]+>", " ", content).split())
         post = {"id": f"guide-{m['slug']}", "slug": m["slug"], "title": m["title"], "seoTitle": m["seoTitle"],
-                "excerpt": m["excerpt"], "content": content, "image": f"/images/blog/{m['slug']}.jpg",
+                "excerpt": m["excerpt"], "content": content, "image": m.get("image", f"/images/blog/{m['slug']}.jpg"),
                 "category": m["category"], "categoryId": m["categoryId"], "date": m.get("date", DATE), "updatedAt": m.get("updatedAt", m.get("date", DATE)),
                 "readTime": max(3, round(words / 200)), "relatedProductHandles": [], "faq": faq,
                 "metaDescription": m["metaDescription"]}

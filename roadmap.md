@@ -94,3 +94,7 @@
 
 ## Cookbook consent records and mobile clearance
 - [x] Store the current displayed COOKBOOK_CONSENT in the validation trigger; all 241 tests and typecheck pass. Published production at 390×844 verified: both dessert signup buttons and cookbook gate unobstructed by notice/badge; real unchecked-consent signup saved exact text, unlocked book and did not sync to Sender. Single QA subscriber removed and zero remaining confirmed.
+
+## Herbalife purchase-intent guide
+- [x] Add one price/flavor guide with dated verified shop prices, existing personal WhatsApp cards and secondary shop links; preserve other articles and shop.
+- [ ] Run tests, publish and verify mobile live article and crawlable HTML.
