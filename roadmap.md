@@ -103,4 +103,4 @@
 - [x] Queue seven Telegram posts for Dec 19–25 at 18:00 Israel: five coupon/shopping posts, one tip and one cookbook post; verified existing channel connection and active publisher schedule.
 - [x] Render and visually verify three RTL Instagram carousels with retained captions/specs; save as drafts with target dates Dec 19, 21 and 24 at 20:00 Israel. All 248 tests pass.
 - [ ] Activate Instagram drafts after valid Instagram credentials are supplied (current identity probe HTTP 401) and the new public/social/revival-2026-12-18 images are published/reachable. Bio/highlights must be updated in the Instagram app; no profile-edit access was used.
-- [ ] Resume Telegram ads after owner provides the correct ad account/campaign and daily budget: available Meta connection lists a courses account, and this project has no selected ads setup. No ad or budget was changed.
+- [ ] Resume Telegram ads after owner provides the correct ad account/campaign (daily budget approved: 20 ILS): available Meta connection lists a courses account, and this project has no selected ads setup. No ad or budget was changed.
