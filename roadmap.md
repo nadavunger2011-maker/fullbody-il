@@ -97,4 +97,4 @@
 
 ## Herbalife purchase-intent guide
 - [x] Add one price/flavor guide with dated verified shop prices, existing personal WhatsApp cards and secondary shop links; preserve other articles and shop.
-- [ ] Run tests, publish and verify mobile live article and crawlable HTML.
+- [x] All 246 tests passed; published and verified live at 390×844: price table, personal WhatsApp cards and crawlable indexed article HTML. Existing guide records unchanged.
