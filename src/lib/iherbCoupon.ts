@@ -43,7 +43,7 @@ export const COUPON_SAVE_LINKS = [
   { href: '/blog/best-creatine-iherb', label: 'השוואת קריאטין' },
 ];
 export const COUPON_SAVE_ITEMS = [
-  'משלוח חינם מעל 180 ₪ (נכון לנובמבר 2026; בדקו בעגלה)',
+  'משלוח חינם מעל 200 ₪ (נבדק בעגלה ב־24.12.2026; הסף נמדד אחרי הנחה)',
   'מצטיידים בתקופות מבצע כמו בלאק פריידיי',
 ];
 export const COUPON_HISTORY_TITLE = 'קודים קודמים';
@@ -63,17 +63,28 @@ const esc = (s: string) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, 
 export const isPromoActive = (p: Pick<PromoRow, 'active' | 'expires_at'>, now = Date.now()) =>
   p.active && new Date(p.expires_at).getTime() > now;
 
-/** The single code shown as current: active, unexpired, most recently added. */
-export function pickActivePromo<T extends Pick<PromoRow, 'active' | 'expires_at' | 'created_at'>>(rows: T[], now = Date.now()): T | null {
-  return rows.filter(r => isPromoActive(r, now)).sort((a, b) => b.created_at.localeCompare(a.created_at))[0] ?? null;
+/** Discount percent named in the headline ("20% הנחה"), 0 when none is named. */
+export const promoDiscountPercent = (p: Pick<PromoRow, 'headline'>): number =>
+  Number(p.headline.match(/(\d+(?:\.\d+)?)\s*%/)?.[1] ?? 0);
+
+/** Strongest first: highest discount, then earliest expiry, then most recently added. */
+const byStrength = <T extends Pick<PromoRow, 'headline' | 'expires_at' | 'created_at'>>(a: T, b: T) =>
+  promoDiscountPercent(b) - promoDiscountPercent(a)
+  || new Date(a.expires_at).getTime() - new Date(b.expires_at).getTime()
+  || b.created_at.localeCompare(a.created_at);
+
+/** The single code shown as current: active, unexpired, strongest discount first. */
+export function pickActivePromo<T extends Pick<PromoRow, 'active' | 'headline' | 'expires_at' | 'created_at'>>(rows: T[], now = Date.now()): T | null {
+  return rows.filter(r => isPromoActive(r, now)).sort(byStrength)[0] ?? null;
 }
 
-/** Newest first: the active code on top, then by end date. */
-export function sortPromos<T extends Pick<PromoRow, 'active' | 'expires_at' | 'created_at'>>(rows: T[], now = Date.now()): T[] {
+/** Active codes first by strength, then expired/replaced by newest end date. */
+export function sortPromos<T extends Pick<PromoRow, 'active' | 'headline' | 'expires_at' | 'created_at'>>(rows: T[], now = Date.now()): T[] {
   return [...rows].sort((a, b) =>
     Number(isPromoActive(b, now)) - Number(isPromoActive(a, now))
-    || new Date(b.expires_at).getTime() - new Date(a.expires_at).getTime()
-    || b.created_at.localeCompare(a.created_at));
+    || (isPromoActive(a, now) ? byStrength(a, b)
+      : new Date(b.expires_at).getTime() - new Date(a.expires_at).getTime()
+        || b.created_at.localeCompare(a.created_at)));
 }
 
 /** פעיל = active and unexpired; פג = past its end date; a code switched off before its end date was replaced. */
