@@ -36,7 +36,7 @@ const products = {
 const aff = (slug: string, key: keyof typeof products) =>
   `https://iherb.pxf.io/c/3215306/1665867/19332?subId1=${slug}&u=${encodeURIComponent(products[key])}`;
 const proteinGuides: Record<string, (keyof typeof products)[]> = {
-  'best-protein-powder-iherb': ['cgn_iso_unf', 'cgn_iso_van', 'now_pea', 'on_whey', 'on_casein'],
+  'best-protein-powder-iherb': ['cgn_iso_unf', 'cgn_iso_van', 'cgn_iso_unf', 'cgn_iso_van', 'now_pea', 'on_whey', 'on_casein'],
   'casein-protein-before-sleep': ['on_casein'],
   'protein-powder-for-women': ['cgn_iso_van', 'now_pea', 'cgn_iso_unf'],
   'whey-vs-plant-protein': ['now_pea', 'cgn_iso_unf', 'on_whey'],
@@ -44,14 +44,14 @@ const proteinGuides: Record<string, (keyof typeof products)[]> = {
 for (const [slug, keys] of Object.entries(proteinGuides)) expected[slug] = keys.map(k => aff(slug, k));
 const magnesiumGuides: Record<string, (keyof typeof products)[]> = {
   'magnesium-types-guide': [],
-  'best-magnesium-iherb': ['mg_db', 'mg_cgn', 'mg_citrate', 'mg_now_caps', 'mg_threonate'],
+  'best-magnesium-iherb': ['mg_db', 'mg_cgn', 'mg_db', 'mg_cgn', 'mg_citrate', 'mg_now_caps', 'mg_threonate'],
   'magnesium-oxide': ['mg_now_caps'],
   'magnesium-for-sleep': ['mg_db', 'mg_cgn'],
 };
 for (const [slug, keys] of Object.entries(magnesiumGuides)) expected[slug] = keys.map(k => aff(slug, k));
-expected['best-protein-powder-iherb'].splice(3, 0, 'https://iherb.pxf.io/zzKoZM');
+expected['best-protein-powder-iherb'].splice(5, 0, 'https://iherb.pxf.io/zzKoZM');
 expected['whey-vs-plant-protein'].splice(1, 0, 'https://iherb.pxf.io/zzKoZM');
-expected['best-magnesium-iherb'].splice(4, 0, 'https://iherb.pxf.io/B53vmL');
+expected['best-magnesium-iherb'].splice(6, 0, 'https://iherb.pxf.io/B53vmL');
 const practicalGuides: Record<string, string> = {
   'protein-bars-guide': 'https://iherb.pxf.io/VOkMz3',
   'pre-workout-guide': 'https://iherb.pxf.io/aNoMvZ',
@@ -163,12 +163,12 @@ print('ok')
       const post = GUIDE_POSTS.find(p => p.slug === slug);
       if (!post) throw new Error(`Missing ${slug}`);
       expect(post.date).toBe('2026-11-05');
-      expect(post.updatedAt).toBe(slug === 'best-creatine-iherb' ? '2026-11-13' : '2026-11-05');
+      expect(post.updatedAt).toBe(slug === 'best-creatine-iherb' ? '2026-12-25' : '2026-11-05');
       expect(policy.indexed).toContain(slug);
       const doc = new DOMParser().parseFromString(post.content + post.faq.map(f => f.answer).join(''), 'text/html');
       for (const a of doc.querySelectorAll('a[href^="/"]')) {
         const href = a.getAttribute('href');
-        expect(href === '/protein-calculator' || GUIDE_POSTS.some(p => `/blog/${p.slug}` === href)).toBe(true);
+        expect(href === '/protein-calculator' || href === '/iherb-coupon' || GUIDE_POSTS.some(p => `/blog/${p.slug}` === href)).toBe(true);
       }
       expect([...doc.querySelectorAll('a')].some(a => a.textContent === 'iHerb')).toBe(false);
     }
@@ -180,12 +180,12 @@ print('ok')
 
   it('protein guides are dated, indexed, link internally to existing pages and the types guide links to all four', () => {
     const policy = JSON.parse(readFileSync('supabase/functions/_shared/blog-index.json', 'utf8'));
-    const known = new Set(['/protein-calculator', '/blog/best-protein-after-workout', '/blog/protein-shake-recipes', ...GUIDE_POSTS.map(p => `/blog/${p.slug}`)]);
+    const known = new Set(['/protein-calculator', '/iherb-coupon', '/blog/best-protein-after-workout', '/blog/protein-shake-recipes', ...GUIDE_POSTS.map(p => `/blog/${p.slug}`)]);
     for (const slug of Object.keys(proteinGuides)) {
       const post = GUIDE_POSTS.find(p => p.slug === slug);
       if (!post) throw new Error(`Missing ${slug}`);
       expect(post.date).toBe('2026-11-06');
-      expect(post.updatedAt).toBe(slug === 'best-protein-powder-iherb' ? '2026-11-13' : slug === 'whey-vs-plant-protein' ? '2026-11-07' : '2026-11-06');
+      expect(post.updatedAt).toBe(slug === 'best-protein-powder-iherb' ? '2026-12-25' : slug === 'whey-vs-plant-protein' ? '2026-11-07' : '2026-11-06');
       expect(policy.indexed).toContain(slug);
       const doc = new DOMParser().parseFromString(post.content + post.faq.map(f => f.answer).join(''), 'text/html');
       for (const a of doc.querySelectorAll('a[href^="/"]')) expect(known.has(a.getAttribute('href') || '')).toBe(true);
@@ -202,12 +202,12 @@ print('ok')
       const post = GUIDE_POSTS.find(p => p.slug === slug);
       if (!post) throw new Error(`Missing ${slug}`);
       expect(post.date).toBe('2026-11-07');
-      expect(post.updatedAt).toBe('2026-11-07');
+      expect(post.updatedAt).toBe(['magnesium-types-guide', 'best-magnesium-iherb'].includes(slug) ? '2026-12-25' : '2026-11-07');
       expect(post.categoryId).toBe('nutrition');
       expect(post.relatedProductHandles).toEqual([]);
       const policy = JSON.parse(readFileSync('supabase/functions/_shared/blog-index.json', 'utf8'));
       expect(policy.indexed).toContain(slug);
-      const known = new Set([...Object.keys(magnesiumGuides), 'magnesium-bisglycinate', 'gym-supplements-what-works'].map(s => `/blog/${s}`));
+      const known = new Set(['/iherb-coupon', ...[...Object.keys(magnesiumGuides), 'magnesium-bisglycinate', 'gym-supplements-what-works'].map(s => `/blog/${s}`)]);
       const doc = new DOMParser().parseFromString(post.content + post.faq.map(f => f.answer).join(''), 'text/html');
       for (const a of doc.querySelectorAll('a[href^="/"]')) expect(known.has(a.getAttribute('href') || '')).toBe(true);
       expect([...doc.querySelectorAll('a')].some(a => a.textContent === 'iHerb')).toBe(false);
