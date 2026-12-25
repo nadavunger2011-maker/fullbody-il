@@ -18,6 +18,17 @@ describe('iHerb coupon page rules', () => {
     expect(pickActivePromo(rows, during)?.code).toBe('BFCMSALE30');
     expect(pickActivePromo(rows, after)).toBeNull();
   });
+  it('features the strongest active code, not the most recently added', () => {
+    const live = [
+      { ...row('GOLDIL', true, '2026-12-31T21:59:00Z', '2026-12-24T22:26:00Z'), headline: '10% הנחה בהזמנות מעל 400 ₪' },
+      { ...row('NEW20', true, '2026-12-31T21:59:00Z', '2026-12-24T22:25:00Z'), headline: '20% הנחה להזמנה ראשונה' },
+      { ...row('LASTSALE26', true, '2026-12-26T19:00:00Z', '2026-12-24T22:24:00Z'), headline: '20% הנחה בהזמנות מעל 264.72 ₪' },
+    ];
+    const now = Date.UTC(2026, 11, 25);
+    expect(pickActivePromo(live, now)?.code).toBe('LASTSALE26');
+    expect(sortPromos(live, now).map(r => r.code)).toEqual(['LASTSALE26', 'NEW20', 'GOLDIL']);
+    expect(couponFaq(pickActivePromo(live, now))[0][1]).toContain('LASTSALE26');
+  });
   it('lists the active code first, then newest end date', () => {
     expect(sortPromos(rows, during).map(r => r.code)).toEqual(['BFCMSALE30', 'NOVDEAL26', 'NOV26HB']);
   });
