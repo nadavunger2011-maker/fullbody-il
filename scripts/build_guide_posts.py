@@ -13,6 +13,7 @@ EXPLICIT_AFFILIATE_ONLY = {"creatine-side-effects", "best-creatine-iherb", "crea
                            "bcaa-guide", "fat-burner-guide", "omega-3-for-athletes", "magnesium-bisglycinate",
                            "herbalife24-guide", "herbalife-protein-powder", "herbalife-breakfast-routine", "herbalife-price-flavors"}
 LINKS = {
+    "קוד קופון אייהרב": "/iherb-coupon",
     "מחשבון החלבון היומי": "/protein-calculator",
     "מתכוני שייקים עם חלבון": "/blog/protein-shake-recipes",
     "שייק חלבון אחרי אימון: כמה, מתי ואיך לבחור": "/blog/best-protein-after-workout",
